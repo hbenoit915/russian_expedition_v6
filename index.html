@@ -1,0 +1,2423 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Russian Expedition</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --bg:#0c0b14;--surf:#13121f;--surf2:#1c1a2e;--surf3:#252240;
+  --bdr:#2e2a48;--bdr2:#3d3862;
+  --gold:#e8c547;--gold-d:rgba(232,197,71,0.13);--gold-b:rgba(232,197,71,0.38);
+  --pur:#c084fc;--pur-d:rgba(192,132,252,0.13);--pur-b:rgba(192,132,252,0.38);
+  --blu:#38bdf8;--blu-d:rgba(56,189,248,0.11);--blu-b:rgba(56,189,248,0.32);
+  --grn:#4ade80;--grn-d:rgba(74,222,128,0.11);--grn-b:rgba(74,222,128,0.38);
+  --red:#f87171;--red-d:rgba(248,113,113,0.11);--red-b:rgba(248,113,113,0.38);
+  --org:#fb923c;--org-d:rgba(251,146,60,0.11);--org-b:rgba(251,146,60,0.38);
+  --tx:#f0ecff;--tx2:#9b91c1;--tx3:#5a5278;
+  --r:14px;--rs:8px;
+}
+html,body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--tx);min-height:100vh;overflow-x:hidden;line-height:1.55}
+/* layout */
+.shell{display:flex;min-height:100vh}
+.sbar{width:228px;flex-shrink:0;background:var(--surf);border-right:1px solid var(--bdr);display:flex;flex-direction:column;position:sticky;top:0;height:100vh;overflow-y:auto}
+.main{flex:1;padding:26px 30px;overflow-y:auto}
+/* sidebar */
+.sb-brand{padding:18px 16px 14px;border-bottom:1px solid var(--bdr)}
+.sb-logo{display:inline-flex;align-items:center;gap:7px;background:var(--gold-d);border:1px solid var(--gold-b);border-radius:30px;padding:5px 12px;font-size:11px;color:var(--gold);font-weight:600;margin-bottom:9px}
+.sb-title{font-family:'Playfair Display',serif;font-size:19px;font-weight:900;line-height:1.1}
+.sb-title em{color:var(--gold);font-style:normal}
+.sb-sub{font-size:11px;color:var(--tx3);margin-top:2px}
+.sb-sec{font-size:10px;color:var(--tx3);padding:12px 16px 3px;letter-spacing:.12em;text-transform:uppercase;font-weight:600}
+.sb-link{display:flex;align-items:center;gap:9px;padding:9px 16px;cursor:pointer;font-size:13px;color:var(--tx2);transition:all .14s;border:none;background:none;width:100%;text-align:left;border-left:2px solid transparent;font-family:'DM Sans',sans-serif}
+.sb-link:hover{background:var(--surf2);color:var(--tx)}
+.sb-link.on{background:var(--gold-d);color:var(--gold);border-left-color:var(--gold);font-weight:600}
+.sb-ico{font-size:15px;width:20px;text-align:center;flex-shrink:0}
+.sb-foot{margin-top:auto;padding:13px 16px;border-top:1px solid var(--bdr);font-size:11px;color:var(--tx3)}
+/* topbar */
+.tbar{display:flex;align-items:flex-start;justify-content:space-between;margin-bottom:26px;gap:14px;flex-wrap:wrap}
+.tbar-ttl{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;letter-spacing:-.4px;line-height:1.1}
+.tbar-sub{font-size:13px;color:var(--tx2);margin-top:4px}
+.tbar-r{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.pill{display:inline-flex;align-items:center;gap:5px;background:var(--surf2);border:1px solid var(--bdr);padding:6px 13px;border-radius:30px;font-size:12px;font-weight:500;white-space:nowrap}
+.pill-g{background:var(--gold-d);border-color:var(--gold-b);color:var(--gold)}
+.pill-p{background:var(--pur-d);border-color:var(--pur-b);color:var(--pur)}
+.btn-out{background:none;border:1px solid var(--bdr2);color:var(--tx2);padding:6px 14px;border-radius:30px;font-size:12px;cursor:pointer;transition:all .14s;font-family:'DM Sans',sans-serif}
+.btn-out:hover{border-color:var(--tx);color:var(--tx)}
+/* cards */
+.card{background:var(--surf);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;margin-bottom:18px}
+.card:last-child{margin-bottom:0}
+.ch{padding:14px 18px;border-bottom:1px solid var(--bdr);display:flex;align-items:flex-start;gap:9px}
+.ch-ico{font-size:17px;flex-shrink:0;margin-top:1px}
+.ch-ttl{font-size:14px;font-weight:700}
+.ch-sub{font-size:12px;color:var(--tx2);margin-top:2px}
+.cb{padding:18px}
+/* grids */
+.g2{display:grid;grid-template-columns:1fr 1fr;gap:13px}
+.g3{display:grid;grid-template-columns:1fr 1fr 1fr;gap:11px}
+.gm{display:grid;grid-template-columns:1.15fr .85fr;gap:18px;align-items:start}
+.gsb{display:grid;grid-template-columns:240px 1fr;gap:18px;align-items:start}
+@media(max-width:1080px){.gm,.gsb,.g2,.g3{grid-template-columns:1fr}}
+/* stat card */
+.sc{background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);padding:14px}
+.sc-lbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.1em;font-weight:600}
+.sc-val{font-size:26px;font-weight:900;font-family:'Playfair Display',serif;color:var(--gold);margin:4px 0 2px;line-height:1}
+.sc-det{font-size:12px;color:var(--tx2)}
+/* pbar */
+.pb{height:5px;background:var(--surf3);border-radius:3px;overflow:hidden}
+.pb-fill{height:100%;border-radius:3px;transition:width .5s}
+.pb-g .pb-fill{background:linear-gradient(90deg,var(--gold),#f5d060)}
+.pb-p .pb-fill{background:linear-gradient(90deg,var(--pur),#e879f9)}
+.pb-b .pb-fill{background:linear-gradient(90deg,var(--blu),#60c8ff)}
+.pb-grn .pb-fill{background:linear-gradient(90deg,var(--grn),#86efac)}
+/* badges */
+.bdg{display:inline-flex;align-items:center;padding:3px 9px;border-radius:20px;font-size:11px;font-weight:600}
+.bdg-g{background:var(--gold-d);border:1px solid var(--gold-b);color:var(--gold)}
+.bdg-p{background:var(--pur-d);border:1px solid var(--pur-b);color:var(--pur)}
+.bdg-b{background:var(--blu-d);border:1px solid var(--blu-b);color:var(--blu)}
+.bdg-grn{background:var(--grn-d);border:1px solid var(--grn-b);color:var(--grn)}
+.bdg-n{background:var(--surf2);border:1px solid var(--bdr);color:var(--tx2)}
+/* buttons */
+.btn{padding:9px 18px;border-radius:var(--rs);font-size:13px;font-weight:600;cursor:pointer;transition:all .14s;border:none;font-family:'DM Sans',sans-serif;display:inline-flex;align-items:center;gap:6px}
+.btn-pri{background:var(--gold);color:#0c0b14}
+.btn-pri:hover{background:#f0cf55;transform:translateY(-1px)}
+.btn-gh{background:none;border:1px solid var(--bdr2);color:var(--tx2)}
+.btn-gh:hover{border-color:var(--tx);color:var(--tx)}
+.btn-pu{background:var(--pur-d);border:1px solid var(--pur-b);color:var(--pur)}
+.btn-bl{background:var(--blu-d);border:1px solid var(--blu-b);color:var(--blu)}
+.btn-grn{background:var(--grn-d);border:1px solid var(--grn-b);color:var(--grn)}
+.brow{display:flex;flex-wrap:wrap;gap:9px;margin-top:14px}
+/* audio btn */
+.abtn{display:inline-flex;align-items:center;gap:5px;padding:6px 12px;border-radius:30px;font-size:11px;font-weight:600;cursor:pointer;border:1px solid var(--blu-b);background:var(--blu-d);color:var(--blu);font-family:'DM Sans',sans-serif;transition:all .14s;white-space:nowrap}
+.abtn:hover{background:rgba(56,189,248,.2)}
+.abtn.spk{background:var(--pur-d);border-color:var(--pur-b);color:var(--pur)}
+@keyframes pulse{0%,100%{opacity:1}50%{opacity:.45}}
+.spk{animation:pulse .9s infinite}
+/* quiz option */
+.qo{width:100%;padding:12px 15px;background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--rs);text-align:left;font-size:14px;cursor:pointer;transition:all .14s;color:var(--tx);font-family:'DM Sans',sans-serif;font-weight:500}
+.qo:hover:not(:disabled){background:var(--surf3);border-color:var(--bdr2)}
+.qo.ok{background:var(--grn-d);border-color:var(--grn-b);color:var(--grn)}
+.qo.no{background:var(--red-d);border-color:var(--red-b);color:var(--red)}
+.qo:disabled{cursor:default}
+/* panel */
+.pnl{background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);padding:13px}
+.pnl-ttl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:9px}
+.ibox{background:var(--gold-d);border:1px solid var(--gold-b);border-radius:var(--rs);padding:11px 13px;font-size:13px;color:var(--tx2)}
+.ibox strong{color:var(--gold)}
+.hbox{background:var(--blu-d);border:1px dashed var(--blu-b);border-radius:var(--rs);padding:11px 13px;font-size:13px;color:var(--blu);margin-bottom:11px}
+.lkbox{background:var(--surf2);border:1px solid var(--org-b);border-radius:var(--rs);padding:13px;font-size:13px;color:var(--org);text-align:center}
+/* chat bubble */
+.cbub{background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);padding:15px 17px;margin-bottom:11px}
+.clbl{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.1em;font-weight:700;margin-bottom:5px}
+.ctxt{font-size:19px;font-family:'Playfair Display',serif;font-weight:700;color:var(--tx)}
+/* vocab wrap */
+.vwrap{display:flex;flex-wrap:wrap;gap:5px}
+/* level cards */
+.lvc{background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);padding:13px;cursor:pointer;transition:all .14s;text-align:left;width:100%;font-family:'DM Sans',sans-serif}
+.lvc:hover:not(.lk){transform:translateY(-2px);border-color:var(--bdr2)}
+.lvc.on{border-color:var(--gold);background:var(--gold-d)}
+.lvc.lk{opacity:.42;cursor:default}
+/* flashcard */
+.fc{background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);padding:16px;text-align:center;min-height:120px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:6px;transition:all .2s;cursor:pointer}
+.fc:hover{border-color:var(--pur-b);background:var(--pur-d)}
+.fc-ru{font-size:22px;font-weight:900;font-family:'Playfair Display',serif;color:var(--gold)}
+.fc-en{font-size:15px;color:var(--pur);font-weight:600}
+.fc-tap{font-size:10px;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em}
+/* tabs */
+.tabs{display:flex;gap:7px;flex-wrap:wrap;margin-bottom:14px}
+.tab{padding:6px 16px;border-radius:30px;font-size:12px;font-weight:600;cursor:pointer;transition:all .14s;border:1px solid var(--bdr);background:none;color:var(--tx2);font-family:'DM Sans',sans-serif}
+.tab.on{background:var(--gold);border-color:var(--gold);color:#0c0b14}
+.itabs{display:grid;grid-template-columns:1fr 1fr 1fr;background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--rs);padding:3px;margin-bottom:13px}
+.itab{padding:7px;text-align:center;font-size:12px;font-weight:600;cursor:pointer;color:var(--tx2);border-radius:6px;transition:all .14s;border:none;background:none;font-family:'DM Sans',sans-serif}
+.itab.on{background:var(--surf3);color:var(--tx)}
+/* node dots */
+.ndots{display:flex;align-items:center;gap:5px;padding:14px 18px 0;flex-wrap:wrap}
+.nd{width:30px;height:30px;border-radius:50%;display:flex;align-items:center;justify-content:center;font-size:11px;font-weight:700;border:2px solid var(--bdr);background:var(--surf2);color:var(--tx3);flex-shrink:0}
+.nd.dn{background:var(--grn-d);border-color:var(--grn-b);color:var(--grn)}
+.nd.cu{background:var(--gold-d);border-color:var(--gold-b);color:var(--gold)}
+.nd.lk{opacity:.38}
+.nline{flex:1;height:2px;background:var(--bdr);min-width:12px}
+.nline.dn{background:var(--grn)}
+/* score */
+.scard{background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);padding:22px;text-align:center;margin-bottom:14px}
+.sbig{font-size:52px;font-weight:900;font-family:'Playfair Display',serif;color:var(--gold);line-height:1}
+/* login */
+.lpage{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:20px}
+.lgrid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;max-width:920px;width:100%}
+@media(max-width:700px){.lgrid{grid-template-columns:1fr}}
+.lcard{background:var(--surf);border:1px solid var(--bdr);border-radius:20px;padding:34px}
+.ltitle{font-family:'Playfair Display',serif;font-size:40px;font-weight:900;line-height:1.05;letter-spacing:-1px;margin:12px 0 14px}
+.ltitle em{color:var(--gold);font-style:normal}
+.fgrid{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:18px 0 0}
+.fi{background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--rs);padding:13px}
+.fi-t{font-size:12px;font-weight:700;margin-bottom:4px;color:var(--tx)}
+.fi-d{font-size:11px;color:var(--tx2);line-height:1.5}
+.inp{width:100%;background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--rs);padding:11px 15px;font-size:14px;color:var(--tx);font-family:'DM Sans',sans-serif;outline:none;transition:border .14s;margin-bottom:11px}
+.inp:focus{border-color:var(--gold)}
+.inp::placeholder{color:var(--tx3)}
+/* stk = flex column gap */
+.stk{display:flex;flex-direction:column;gap:8px}
+/* step row */
+.srow{background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--rs);padding:9px 13px;font-size:13px;color:var(--tx2)}
+/* mission btn */
+.mbt{background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--rs);padding:11px 13px;cursor:pointer;text-align:left;width:100%;font-family:'DM Sans',sans-serif;transition:all .14s;margin-bottom:5px}
+.mbt:hover{border-color:var(--bdr2);background:var(--surf3)}
+.mbt.on{border-color:var(--pur-b);background:var(--pur-d)}
+/* video */
+.vfr{border-radius:var(--r);overflow:hidden;aspect-ratio:16/9;margin-bottom:14px}
+.vfr iframe{width:100%;height:100%;display:block;border:0}
+/* free response */
+.frinp{width:100%;background:var(--surf2);border:1px solid var(--bdr2);border-radius:var(--rs);padding:11px 14px;font-size:14px;color:var(--tx);font-family:'DM Sans',sans-serif;outline:none;resize:vertical;min-height:70px;transition:border .14s;margin-bottom:10px}
+.frinp:focus{border-color:var(--pur-b)}
+/* feedback box */
+.fbbox{background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);padding:14px}
+.fb-row{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.fb-lbl{font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;font-weight:600;width:90px;flex-shrink:0}
+.fb-bar{flex:1}
+/* tip */
+.tip{border-left:3px solid var(--pur-b);background:var(--pur-d);border-radius:0 var(--rs) var(--rs) 0;padding:11px 13px;font-size:13px;color:var(--tx2);line-height:1.5;margin-bottom:7px}
+/* scroll */
+::-webkit-scrollbar{width:5px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--bdr2);border-radius:3px}
+@keyframes fu{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:translateY(0)}}
+.fu{animation:fu .22s ease forwards}
+</style>
+</head>
+<body>
+<div id="root"></div>
+<script>
+// ═══════════════════════════════════════════
+//  AUDIO ENGINE
+// ═══════════════════════════════════════════
+function speak(text, cb){
+  if(!window.speechSynthesis){alert('Audio needs Chrome browser.');return;}
+  window.speechSynthesis.cancel();
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ru-RU'; u.rate=0.82; u.pitch=1.05;
+  if(cb) u.onend=cb;
+  window.speechSynthesis.speak(u);
+}
+function playRu(text, btnId){
+  // stop all playing
+  document.querySelectorAll('.abtn.spk').forEach(b=>{b.classList.remove('spk');b.innerHTML='🔊 Listen';});
+  window.speechSynthesis.cancel();
+  const btn=btnId?document.getElementById(btnId):null;
+  if(btn){btn.classList.add('spk');btn.innerHTML='🔉 Playing...';}
+  const u=new SpeechSynthesisUtterance(text);
+  u.lang='ru-RU'; u.rate=0.82; u.pitch=1.05;
+  u.onend=()=>{if(btn){btn.classList.remove('spk');btn.innerHTML='🔊 Listen';}};
+  window.speechSynthesis.speak(u);
+}
+function abtn(text,id){
+  const sid=id||'ab'+Math.random().toString(36).slice(2,7);
+  return `<button class="abtn" id="${sid}" onclick="playRu('${esc(text)}','${sid}')">🔊 Listen</button>`;
+}
+function playSeq(arr,i=0){
+  if(i>=arr.length)return;
+  speak(arr[i],()=>setTimeout(()=>playSeq(arr,i+1),450));
+}
+
+// ═══════════════════════════════════════════
+//  DATA — LEVELS 1,2,3 LESSONS
+// ═══════════════════════════════════════════
+const LEVELS=[
+  {id:1,title:"Cyrillic Launch",theme:"Alphabet, greetings, name, basic pronouns",unlocked:true,progress:72},
+  {id:2,title:"Survival Russian",theme:"Please, thank you, yes/no, understanding",unlocked:true,progress:31},
+  {id:3,title:"Family and People",theme:"Family terms, describing people, possession",unlocked:true,progress:8},
+  {id:4,title:"Daily Life",theme:"Routines, days, time, high-frequency verbs",unlocked:true,progress:0},
+  {id:5,title:"Food and Café",theme:"Food, ordering, likes and dislikes",unlocked:true,progress:0},
+  {id:6,title:"School and Friends",theme:"Subjects, teachers, classroom phrases",unlocked:true,progress:0},
+  {id:7,title:"Home and City",theme:"Rooms, places, directions",unlocked:true,progress:0},
+  {id:8,title:"Shopping and Numbers",theme:"Prices, colors, sizes, store phrases",unlocked:true,progress:0},
+  {id:9,title:"Travel and Transportation",theme:"Bus, metro, taxi, tickets",unlocked:true,progress:0},
+  {id:10,title:"Health and Feelings",theme:"Emotions, body parts, simple health phrases",unlocked:true,progress:0},
+  {id:11,title:"Hobbies and Free Time",theme:"Sports, music, reading, preferences",unlocked:true,progress:0},
+  {id:12,title:"Real Conversations",theme:"Multi-turn chat and follow-up questions",unlocked:true,progress:0},
+  {id:13,title:"Past Events",theme:"Simple past narration and sequencing",unlocked:true,progress:0},
+  {id:14,title:"Future Plans and Goals",theme:"Plans, invitations, intentions",unlocked:true,progress:0},
+  {id:15,title:"Russian Expedition Finale",theme:"Mixed-skills day-in-Russia mission",unlocked:true,progress:0}
+];
+
+// LEVEL 1 LESSONS
+const L1=[
+  {id:1,title:"Letters & Sounds",type:"Learn",obj:"Recognize А О М Т К and connect them to their Russian sounds.",
+   audio:[{ru:"А",en:"'ah' — like in father"},{ru:"О",en:"'oh' — like in more"},{ru:"М",en:"'m' — like in mother"},{ru:"Т",en:"'t' — like in top"},{ru:"К",en:"'k' — like in key"}],
+   note:"Tap each letter to hear its sound. Repeat aloud before moving on.",
+   q:"Which letter makes the 'm' sound?",opts:["М","О","К","А"],ans:"М"},
+  {id:2,title:"Greetings",type:"Build",obj:"Hear and use привет, здравствуйте, пока, спасибо correctly.",
+   audio:[{ru:"Привет",en:"Hi (informal)"},{ru:"Здравствуйте",en:"Hello (formal)"},{ru:"Пока",en:"Bye (informal)"},{ru:"Спасибо",en:"Thank you"},{ru:"Пожалуйста",en:"You're welcome / Please"}],
+   note:"Notice the difference between formal and informal. Repeat each one aloud.",
+   q:"Which word means 'Thank you'?",opts:["Пока","Спасибо","Привет","Я"],ans:"Спасибо"},
+  {id:3,title:"My Name Is…",type:"Speak",obj:"Introduce yourself and ask another person's name with proper pronunciation.",
+   audio:[{ru:"Меня зовут",en:"My name is…"},{ru:"Как тебя зовут?",en:"What is your name? (informal)"},{ru:"Как вас зовут?",en:"What is your name? (formal)"},{ru:"Очень приятно",en:"Nice to meet you"},{ru:"Я из Техаса",en:"I am from Texas"}],
+   note:"Listen to each phrase. Then practice: tap 'Меня зовут' and say your own name aloud.",
+   q:"Which phrase means 'What is your name?'",opts:["Как тебя зовут?","Меня зовут","Спасибо","Я из Техаса"],ans:"Как тебя зовут?"},
+  {id:4,title:"Pronouns",type:"Learn",obj:"Recognize and hear я, ты, он, она in spoken contexts.",
+   audio:[{ru:"я",en:"I"},{ru:"ты",en:"you (informal)"},{ru:"он",en:"he"},{ru:"она",en:"she"},{ru:"мы",en:"we"}],
+   note:"Russian pronouns sound very different from English. Repeat each one twice.",
+   q:"Which word means 'she'?",opts:["он","она","ты","я"],ans:"она"},
+  {id:5,title:"Mini Chat",type:"Chat",obj:"Say your name and where you are from with correct Russian pronunciation.",
+   audio:[{ru:"Меня зовут Анна",en:"My name is Anna"},{ru:"Я из Техаса",en:"I am from Texas"},{ru:"Откуда ты?",en:"Where are you from?"},{ru:"Ты говоришь по-русски?",en:"Do you speak Russian?"},{ru:"Немного",en:"A little bit"}],
+   note:"Practice the full mini-introduction. Listen, then say the complete sequence aloud.",
+   q:"Which phrase means 'I am from Texas'?",opts:["Я из Техаса","Меня зовут Техас","Спасибо Техас","Ты из Техаса"],ans:"Я из Техаса"}
+];
+
+// LEVEL 2 LESSONS — Survival Russian
+const L2=[
+  {id:1,title:"Please & Thank You",type:"Learn",obj:"Master пожалуйста, спасибо and when to use each.",
+   audio:[{ru:"Спасибо",en:"Thank you"},{ru:"Большое спасибо",en:"Thank you very much"},{ru:"Пожалуйста",en:"Please / You're welcome"},{ru:"Не за что",en:"Don't mention it"},{ru:"Извините",en:"Excuse me / Sorry"}],
+   note:"These are your most important survival phrases. Listen and repeat each one clearly.",
+   q:"Which phrase means 'You're welcome'?",opts:["Спасибо","Пожалуйста","Извините","Не за что"],ans:"Пожалуйста"},
+  {id:2,title:"Yes, No & Maybe",type:"Build",obj:"Use да, нет, может быть, конечно confidently.",
+   audio:[{ru:"Да",en:"Yes"},{ru:"Нет",en:"No"},{ru:"Может быть",en:"Maybe"},{ru:"Конечно",en:"Of course"},{ru:"Не знаю",en:"I don't know"}],
+   note:"Short confident answers are powerful. Listen to the tone — Russian 'да' is strong and direct.",
+   q:"Which word means 'Of course'?",opts:["Может быть","Нет","Конечно","Не знаю"],ans:"Конечно"},
+  {id:3,title:"Asking for Help",type:"Speak",obj:"Ask for help, directions and basic assistance politely.",
+   audio:[{ru:"Помогите, пожалуйста",en:"Help me, please"},{ru:"Я не понимаю",en:"I don't understand"},{ru:"Повторите, пожалуйста",en:"Please repeat that"},{ru:"Говорите медленнее",en:"Speak more slowly"},{ru:"Где это?",en:"Where is it?"}],
+   note:"These phrases will save you in any situation. Repeat each one slowly and clearly.",
+   q:"Which phrase means 'I don't understand'?",opts:["Где это?","Я не понимаю","Помогите","Повторите"],ans:"Я не понимаю"},
+  {id:4,title:"Basic Understanding",type:"Learn",obj:"Recognize and respond to simple questions and common phrases.",
+   audio:[{ru:"Вы понимаете?",en:"Do you understand?"},{ru:"Как дела?",en:"How are you?"},{ru:"Хорошо",en:"Good / Fine"},{ru:"Нормально",en:"Okay / Normal"},{ru:"Плохо",en:"Bad"}],
+   note:"Being able to respond simply keeps conversations going. Listen to the natural rhythm.",
+   q:"What does 'Как дела?' mean?",opts:["How are you?","Do you understand?","Where are you?","What is this?"],ans:"How are you?"},
+  {id:5,title:"Survival Checkpoint",type:"Chat",obj:"Use all Level 2 survival phrases in a real interaction.",
+   audio:[{ru:"Извините, вы говорите по-английски?",en:"Excuse me, do you speak English?"},{ru:"Я только учу русский",en:"I am only learning Russian"},{ru:"Спасибо за помощь",en:"Thank you for your help"},{ru:"Всё понятно",en:"Everything is clear"},{ru:"До свидания",en:"Goodbye (formal)"}],
+   note:"Combine everything from Level 2. Listen to how these phrases flow together naturally.",
+   q:"Which phrase means 'Thank you for your help'?",opts:["До свидания","Всё понятно","Спасибо за помощь","Я не понимаю"],ans:"Спасибо за помощь"}
+];
+
+// LEVEL 3 LESSONS — Family and People
+const L3=[
+  {id:1,title:"Family Members",type:"Learn",obj:"Learn the core family vocabulary with correct pronunciation.",
+   audio:[{ru:"мама",en:"mom / mother"},{ru:"папа",en:"dad / father"},{ru:"сестра",en:"sister"},{ru:"брат",en:"brother"},{ru:"семья",en:"family"}],
+   note:"Family words are among the most emotional in any language. Listen carefully to the soft sounds.",
+   q:"Which word means 'sister'?",opts:["брат","мама","сестра","семья"],ans:"сестра"},
+  {id:2,title:"More Family",type:"Build",obj:"Expand family vocabulary to include grandparents, children and relatives.",
+   audio:[{ru:"бабушка",en:"grandmother"},{ru:"дедушка",en:"grandfather"},{ru:"дочь",en:"daughter"},{ru:"сын",en:"son"},{ru:"тётя",en:"aunt"}],
+   note:"Russian grandparent words — бабушка and дедушка — are some of the most beloved words in the language.",
+   q:"Which word means 'grandfather'?",opts:["бабушка","дедушка","дочь","сын"],ans:"дедушка"},
+  {id:3,title:"Describing People",type:"Speak",obj:"Describe people using simple adjectives with correct agreement.",
+   audio:[{ru:"красивая",en:"beautiful (feminine)"},{ru:"высокий",en:"tall (masculine)"},{ru:"молодой",en:"young (masculine)"},{ru:"старая",en:"old (feminine)"},{ru:"добрый",en:"kind (masculine)"}],
+   note:"Notice how adjectives change ending based on whether the person is male or female.",
+   q:"Which adjective means 'beautiful' for a woman?",opts:["высокий","молодой","красивая","добрый"],ans:"красивая"},
+  {id:4,title:"Possession",type:"Learn",obj:"Express 'my', 'your', 'his', 'her' correctly in Russian.",
+   audio:[{ru:"мой",en:"my (masculine)"},{ru:"моя",en:"my (feminine)"},{ru:"твой",en:"your (masculine, informal)"},{ru:"его",en:"his"},{ru:"её",en:"her"}],
+   note:"Possession words change depending on the gender of the thing owned — not the owner!",
+   q:"Which word means 'her' (possession)?",opts:["мой","твой","его","её"],ans:"её"},
+  {id:5,title:"Family Conversation",type:"Chat",obj:"Talk about your family using the vocabulary from this level.",
+   audio:[{ru:"У меня есть сестра",en:"I have a sister"},{ru:"Моя мама очень добрая",en:"My mom is very kind"},{ru:"Как зовут твою маму?",en:"What is your mom's name?"},{ru:"Мой брат высокий",en:"My brother is tall"},{ru:"Я люблю свою семью",en:"I love my family"}],
+   note:"Practice saying one sentence about each member of your own family using these patterns.",
+   q:"Which sentence means 'I have a sister'?",opts:["Мой брат высокий","У меня есть сестра","Моя мама добрая","Как зовут твою маму?"],ans:"У меня есть сестра"}
+];
+
+// LEVEL 4 LESSONS — Daily Life
+const L4=[
+  {id:1,title:"Days of the Week",type:"Learn",obj:"Say all 7 days of the week with correct stress and pronunciation.",
+   audio:[{ru:"понедельник",en:"Monday"},{ru:"вторник",en:"Tuesday"},{ru:"среда",en:"Wednesday"},{ru:"четверг",en:"Thursday"},{ru:"пятница",en:"Friday"},{ru:"суббота",en:"Saturday"},{ru:"воскресенье",en:"Sunday"}],
+   note:"Russian days are not capitalised. Listen for the stress pattern in each word and repeat.",
+   q:"Which day means 'Friday'?",opts:["среда","суббота","пятница","вторник"],ans:"пятница"},
+  {id:2,title:"Telling the Time",type:"Learn",obj:"Ask and answer what time it is using simple hour expressions.",
+   audio:[{ru:"Который час?",en:"What time is it?"},{ru:"Сейчас час",en:"It is one o'clock"},{ru:"Сейчас два часа",en:"It is two o'clock"},{ru:"Сейчас пять часов",en:"It is five o'clock"},{ru:"утро / день / вечер",en:"morning / afternoon / evening"}],
+   note:"Notice how the word for 'hour' changes after numbers. Listen carefully and repeat each time phrase.",
+   q:"Which phrase means 'What time is it?'",opts:["Который час?","Как дела?","Откуда ты?","Что это?"],ans:"Который час?"},
+  {id:3,title:"Daily Routine Verbs",type:"Build",obj:"Use core daily routine verbs to describe what you do each day.",
+   audio:[{ru:"вставать",en:"to get up"},{ru:"завтракать",en:"to have breakfast"},{ru:"идти в школу",en:"to go to school"},{ru:"обедать",en:"to have lunch"},{ru:"спать",en:"to sleep / go to bed"}],
+   note:"These are the most useful verbs for describing your day. Repeat each one twice and mime the action.",
+   q:"Which verb means 'to get up'?",opts:["спать","завтракать","вставать","обедать"],ans:"вставать"},
+  {id:4,title:"Frequency Words",type:"Learn",obj:"Express how often you do things using key frequency adverbs.",
+   audio:[{ru:"всегда",en:"always"},{ru:"обычно",en:"usually"},{ru:"иногда",en:"sometimes"},{ru:"редко",en:"rarely"},{ru:"никогда",en:"never"}],
+   note:"These words let you describe your habits. They sit before the verb in Russian — listen to the natural word order.",
+   q:"Which word means 'always'?",opts:["иногда","никогда","редко","всегда"],ans:"всегда"},
+  {id:5,title:"Daily Life Chat",type:"Chat",obj:"Describe your typical daily routine in a short spoken exchange.",
+   audio:[{ru:"Я обычно встаю в семь часов",en:"I usually get up at seven o'clock"},{ru:"Я иду в школу в восемь",en:"I go to school at eight"},{ru:"Вечером я делаю уроки",en:"In the evening I do homework"},{ru:"Я ложусь спать в десять",en:"I go to bed at ten"},{ru:"Что ты делаешь утром?",en:"What do you do in the morning?"}],
+   note:"Listen to the full sentences. Then try saying your own daily routine aloud using the same patterns.",
+   q:"Which phrase means 'What do you do in the morning?'",opts:["Что ты делаешь утром?","Который час?","Откуда ты?","Как тебя зовут?"],ans:"Что ты делаешь утром?"}
+];
+
+// LEVEL 5 LESSONS — Food and Café
+const L5=[
+  {id:1,title:"Food Vocabulary",type:"Learn",obj:"Name common foods and drinks with correct Russian pronunciation.",
+   audio:[{ru:"хлеб",en:"bread"},{ru:"суп",en:"soup"},{ru:"мясо",en:"meat"},{ru:"овощи",en:"vegetables"},{ru:"фрукты",en:"fruit"}],
+   note:"Many Russian food words are short and punchy. Listen to each one and picture the food as you repeat it.",
+   q:"Which word means 'bread'?",opts:["суп","мясо","хлеб","фрукты"],ans:"хлеб"},
+  {id:2,title:"Drinks and Café Words",type:"Build",obj:"Order drinks and understand a café menu using key vocabulary.",
+   audio:[{ru:"вода",en:"water"},{ru:"кофе",en:"coffee"},{ru:"чай",en:"tea"},{ru:"сок",en:"juice"},{ru:"молоко",en:"milk"}],
+   note:"Drinks are some of the most instantly useful words when travelling. Repeat each one and imagine ordering it.",
+   q:"Which word means 'tea'?",opts:["кофе","вода","молоко","чай"],ans:"чай"},
+  {id:3,title:"Ordering Food",type:"Speak",obj:"Place a food or drink order politely using correct phrases.",
+   audio:[{ru:"Я хочу...",en:"I would like..."},{ru:"Дайте мне, пожалуйста",en:"Please give me..."},{ru:"Что вы рекомендуете?",en:"What do you recommend?"},{ru:"Счёт, пожалуйста",en:"The bill, please"},{ru:"Это очень вкусно!",en:"This is very delicious!"}],
+   note:"These are real café phrases. Listen to the natural polite tone and practise each one clearly.",
+   q:"How do you ask for the bill?",opts:["Это вкусно!","Дайте мне","Счёт, пожалуйста","Я хочу"],ans:"Счёт, пожалуйста"},
+  {id:4,title:"Likes and Dislikes",type:"Learn",obj:"Express what foods you like and dislike using люблю and не люблю.",
+   audio:[{ru:"Я люблю...",en:"I love / like..."},{ru:"Я не люблю...",en:"I don't like..."},{ru:"Мне нравится",en:"I like (it pleases me)"},{ru:"Мне не нравится",en:"I don't like (it doesn't please me)"},{ru:"Моё любимое блюдо",en:"My favourite dish"}],
+   note:"There are two ways to say 'I like' in Russian. Я люблю is stronger. Listen to both and note the difference.",
+   q:"Which phrase means 'I don't like'?",opts:["Я люблю","Мне нравится","Я не люблю","Это вкусно"],ans:"Я не люблю"},
+  {id:5,title:"Café Conversation",type:"Chat",obj:"Have a full café conversation from greeting to paying the bill.",
+   audio:[{ru:"Здравствуйте, что вы хотите?",en:"Hello, what would you like?"},{ru:"Я хочу кофе и пирог, пожалуйста",en:"I would like coffee and cake, please"},{ru:"Сколько стоит?",en:"How much does it cost?"},{ru:"Пятьсот рублей",en:"Five hundred roubles"},{ru:"Спасибо, всё было вкусно!",en:"Thank you, everything was delicious!"}],
+   note:"This is a real café exchange from start to finish. Listen and practise every line until it feels natural.",
+   q:"Which phrase means 'How much does it cost?'",opts:["Счёт, пожалуйста","Сколько стоит?","Что вы хотите?","Это вкусно"],ans:"Сколько стоит?"}
+];
+
+// LEVEL 6 LESSONS — School and Friends
+const L6=[
+  {id:1,title:"School Places",type:"Learn",obj:"Name the key places in and around school with correct pronunciation.",
+   audio:[{ru:"школа",en:"school"},{ru:"класс",en:"classroom"},{ru:"библиотека",en:"library"},{ru:"спортзал",en:"gym"},{ru:"столовая",en:"cafeteria / dining hall"}],
+   note:"These are the places you move between every day. Listen to each word and picture the room as you say it.",
+   q:"Which word means 'library'?",opts:["школа","столовая","спортзал","библиотека"],ans:"библиотека"},
+  {id:2,title:"School Subjects",type:"Build",obj:"Name school subjects and say which ones you like and study.",
+   audio:[{ru:"математика",en:"mathematics"},{ru:"история",en:"history"},{ru:"английский язык",en:"English language"},{ru:"биология",en:"biology"},{ru:"физкультура",en:"PE / physical education"}],
+   note:"Many Russian subjects sound similar to English. Spot the patterns as you listen and repeat each one.",
+   q:"Which subject means 'history'?",opts:["математика","физкультура","биология","история"],ans:"история"},
+  {id:3,title:"Classroom Phrases",type:"Speak",obj:"Use essential classroom phrases to follow a lesson in Russian.",
+   audio:[{ru:"Можно войти?",en:"May I come in?"},{ru:"Я не понимаю",en:"I don't understand"},{ru:"Повторите, пожалуйста",en:"Please repeat that"},{ru:"Как сказать по-русски?",en:"How do you say it in Russian?"},{ru:"Домашнее задание",en:"Homework"}],
+   note:"These phrases let you participate in a Russian class. Practise each one until it comes naturally.",
+   q:"Which phrase means 'May I come in?'",opts:["Я не понимаю","Домашнее задание","Можно войти?","Повторите"],ans:"Можно войти?"},
+  {id:4,title:"Talking About Friends",type:"Learn",obj:"Describe friends and express friendship using key vocabulary.",
+   audio:[{ru:"друг",en:"friend (male)"},{ru:"подруга",en:"friend (female)"},{ru:"лучший друг",en:"best friend"},{ru:"Мы дружим",en:"We are friends"},{ru:"весёлый / весёлая",en:"fun / cheerful (m/f)"}],
+   note:"Friendship vocabulary in Russian changes by gender. Listen to how друг and подруга differ.",
+   q:"Which word means 'best friend'?",opts:["друг","подруга","лучший друг","Мы дружим"],ans:"лучший друг"},
+  {id:5,title:"School Day Chat",type:"Chat",obj:"Talk about your school day, favourite subjects and friends.",
+   audio:[{ru:"Какой твой любимый предмет?",en:"What is your favourite subject?"},{ru:"Мой любимый предмет — история",en:"My favourite subject is history"},{ru:"У тебя есть лучший друг?",en:"Do you have a best friend?"},{ru:"Да, мы учимся вместе",en:"Yes, we study together"},{ru:"После школы мы гуляем",en:"After school we go for a walk"}],
+   note:"Listen to the full exchange. Then try answering each question about your own school life.",
+   q:"How do you ask 'What is your favourite subject?'",opts:["Как тебя зовут?","Какой твой любимый предмет?","Где библиотека?","Сколько стоит?"],ans:"Какой твой любимый предмет?"}
+];
+
+// LEVEL 7 LESSONS — Home and City
+const L7=[
+  {id:1,title:"Rooms of the House",type:"Learn",obj:"Name every room in the house with correct Russian pronunciation.",
+   audio:[{ru:"кухня",en:"kitchen"},{ru:"спальня",en:"bedroom"},{ru:"гостиная",en:"living room"},{ru:"ванная",en:"bathroom"},{ru:"столовая",en:"dining room"}],
+   note:"Picture each room as you hear the word. Russian room names are mostly feminine — notice the а / я endings.",
+   q:"Which word means 'kitchen'?",opts:["спальня","гостиная","ванная","кухня"],ans:"кухня"},
+  {id:2,title:"City Places",type:"Build",obj:"Name key places in a city and ask where they are.",
+   audio:[{ru:"магазин",en:"shop / store"},{ru:"аптека",en:"pharmacy"},{ru:"банк",en:"bank"},{ru:"парк",en:"park"},{ru:"вокзал",en:"train station"}],
+   note:"Many city words are international — spot which ones sound like English. Repeat each one clearly.",
+   q:"Which word means 'pharmacy'?",opts:["магазин","банк","парк","аптека"],ans:"аптека"},
+  {id:3,title:"Giving Directions",type:"Speak",obj:"Give and understand simple directions in Russian.",
+   audio:[{ru:"Идите прямо",en:"Go straight ahead"},{ru:"Поверните направо",en:"Turn right"},{ru:"Поверните налево",en:"Turn left"},{ru:"Это рядом",en:"It is nearby"},{ru:"Далеко отсюда",en:"It is far from here"}],
+   note:"Direction phrases are essential for getting around. Say each one with a clear pointing gesture as you practise.",
+   q:"Which phrase means 'Turn right'?",opts:["Идите прямо","Это рядом","Поверните налево","Поверните направо"],ans:"Поверните направо"},
+  {id:4,title:"Describing Your Home",type:"Learn",obj:"Describe where you live and what your home is like.",
+   audio:[{ru:"Я живу в доме",en:"I live in a house"},{ru:"Я живу в квартире",en:"I live in an apartment"},{ru:"большой / маленький",en:"big / small"},{ru:"У нас есть сад",en:"We have a garden"},{ru:"Мой любимый уголок",en:"My favourite corner / spot"}],
+   note:"These patterns let you describe your home. Listen to how живу (I live) is used and practise each sentence.",
+   q:"Which phrase means 'I live in an apartment'?",opts:["Я живу в доме","У нас есть сад","Это рядом","Я живу в квартире"],ans:"Я живу в квартире"},
+  {id:5,title:"City Navigation Chat",type:"Chat",obj:"Ask for and give directions to find a place in the city.",
+   audio:[{ru:"Извините, где здесь аптека?",en:"Excuse me, where is the pharmacy?"},{ru:"Идите прямо, потом направо",en:"Go straight, then turn right"},{ru:"Это далеко?",en:"Is it far?"},{ru:"Нет, это близко — пять минут",en:"No, it is close — five minutes"},{ru:"Большое спасибо!",en:"Thank you very much!"}],
+   note:"This is a real street conversation. Listen to the natural flow and practise asking for directions yourself.",
+   q:"How do you ask 'Is it far?'",opts:["Где здесь аптека?","Идите прямо","Это далеко?","Поверните налево"],ans:"Это далеко?"}
+];
+
+// LEVEL 8 LESSONS — Shopping and Numbers
+const L8=[
+  {id:1,title:"Numbers 1–20",type:"Learn",obj:"Count from 1 to 20 confidently in Russian.",
+   audio:[{ru:"один, два, три",en:"one, two, three"},{ru:"четыре, пять, шесть",en:"four, five, six"},{ru:"семь, восемь, девять, десять",en:"seven, eight, nine, ten"},{ru:"одиннадцать — двадцать",en:"eleven to twenty"},{ru:"Сколько тебе лет?",en:"How old are you?"}],
+   note:"Russian numbers 11–19 all end in -надцать. Listen for the pattern and count along aloud each time.",
+   q:"Which number means 'five'?",opts:["три","семь","пять","девять"],ans:"пять"},
+  {id:2,title:"Colours",type:"Build",obj:"Name colours in Russian and use them to describe objects.",
+   audio:[{ru:"красный",en:"red"},{ru:"синий",en:"blue"},{ru:"белый",en:"white"},{ru:"чёрный",en:"black"},{ru:"зелёный",en:"green"}],
+   note:"Colour adjectives in Russian must agree with the noun they describe. For now, listen and learn the base forms.",
+   q:"Which colour means 'black'?",opts:["красный","зелёный","белый","чёрный"],ans:"чёрный"},
+  {id:3,title:"Shopping Phrases",type:"Speak",obj:"Ask prices, request sizes and complete a purchase in Russian.",
+   audio:[{ru:"Сколько это стоит?",en:"How much does this cost?"},{ru:"Это слишком дорого",en:"This is too expensive"},{ru:"Есть скидка?",en:"Is there a discount?"},{ru:"Я возьму это",en:"I will take this"},{ru:"Какой размер?",en:"What size?"}],
+   note:"These phrases will get you through any Russian shop. Practise them until they feel automatic.",
+   q:"Which phrase means 'How much does this cost?'",opts:["Я возьму это","Есть скидка?","Какой размер?","Сколько это стоит?"],ans:"Сколько это стоит?"},
+  {id:4,title:"Clothes and Sizes",type:"Learn",obj:"Name common clothing items and ask for sizes in a store.",
+   audio:[{ru:"футболка",en:"t-shirt"},{ru:"джинсы",en:"jeans"},{ru:"платье",en:"dress"},{ru:"куртка",en:"jacket"},{ru:"У вас есть размер 38?",en:"Do you have size 38?"}],
+   note:"Clothing words are very practical. Repeat each one and imagine yourself shopping in a Russian store.",
+   q:"Which word means 'dress'?",opts:["куртка","джинсы","футболка","платье"],ans:"платье"},
+  {id:5,title:"Shopping Conversation",type:"Chat",obj:"Complete a full shopping conversation from browsing to buying.",
+   audio:[{ru:"Добрый день! Чем могу помочь?",en:"Good afternoon! How can I help you?"},{ru:"Я ищу платье в красном цвете",en:"I am looking for a dress in red"},{ru:"Вот, пожалуйста. Ваш размер?",en:"Here you go. Your size?"},{ru:"Сорок. Можно примерить?",en:"Forty. Can I try it on?"},{ru:"Конечно! Примерочная там",en:"Of course! The changing room is over there"}],
+   note:"Listen to the full shopping exchange. Notice how polite the language is — practise matching that tone.",
+   q:"How do you ask 'Can I try it on?'",opts:["Сколько стоит?","Я возьму это","Можно примерить?","Есть скидка?"],ans:"Можно примерить?"}
+];
+
+// LEVEL 9 LESSONS — Travel and Transportation
+const L9=[
+  {id:1,title:"Getting Around",type:"Learn",obj:"Name key transport types and say how you travel.",
+   audio:[{ru:"автобус",en:"bus"},{ru:"метро",en:"metro / subway"},{ru:"такси",en:"taxi"},{ru:"поезд",en:"train"},{ru:"самолёт",en:"aeroplane"}],
+   note:"Transport words are essential from day one in any Russian city. Listen and picture each vehicle as you repeat.",
+   q:"Which word means 'train'?",opts:["автобус","самолёт","такси","поезд"],ans:"поезд"},
+  {id:2,title:"Buying Tickets",type:"Build",obj:"Buy a ticket, ask about platforms and understand basic travel signs.",
+   audio:[{ru:"Один билет, пожалуйста",en:"One ticket, please"},{ru:"Туда и обратно",en:"Return ticket (there and back)"},{ru:"Какая платформа?",en:"Which platform?"},{ru:"Когда отправляется поезд?",en:"When does the train depart?"},{ru:"Сколько стоит проезд?",en:"How much is the fare?"}],
+   note:"These are the phrases that get you on and off transport confidently. Practise each one at a natural speaking speed.",
+   q:"How do you ask 'Which platform?'",opts:["Сколько стоит?","Когда отправляется?","Какая платформа?","Туда и обратно"],ans:"Какая платформа?"},
+  {id:3,title:"At the Airport",type:"Speak",obj:"Navigate an airport — check in, find gates and ask for help.",
+   audio:[{ru:"Где регистрация?",en:"Where is check-in?"},{ru:"Мой рейс задерживается",en:"My flight is delayed"},{ru:"Паспорт, пожалуйста",en:"Passport, please"},{ru:"Выход номер пять",en:"Gate number five"},{ru:"Где багажная лента?",en:"Where is the baggage carousel?"}],
+   note:"Airport language is fast and important. Listen carefully to each phrase and repeat with confidence.",
+   q:"Which phrase means 'My flight is delayed'?",opts:["Где регистрация?","Паспорт, пожалуйста","Мой рейс задерживается","Выход номер пять"],ans:"Мой рейс задерживается"},
+  {id:4,title:"Taxi and Directions",type:"Learn",obj:"Take a taxi, give your destination and understand the fare.",
+   audio:[{ru:"Отвезите меня на...",en:"Take me to..."},{ru:"Пожалуйста, быстрее",en:"Please go faster"},{ru:"Остановите здесь",en:"Stop here"},{ru:"Сколько с меня?",en:"How much do I owe?"},{ru:"Сдачи не надо",en:"Keep the change"}],
+   note:"Taxi phrases move quickly in real life — practise until each one feels automatic before moving on.",
+   q:"Which phrase means 'Stop here'?",opts:["Отвезите меня","Сколько с меня?","Пожалуйста, быстрее","Остановите здесь"],ans:"Остановите здесь"},
+  {id:5,title:"Travel Conversation",type:"Chat",obj:"Navigate a complete travel scenario from ticket to destination.",
+   audio:[{ru:"Как добраться до центра?",en:"How do I get to the city centre?"},{ru:"Сядьте на метро, линия два",en:"Take the metro, line two"},{ru:"Сколько остановок?",en:"How many stops?"},{ru:"Выходите на третьей остановке",en:"Get off at the third stop"},{ru:"Спасибо, вы мне очень помогли!",en:"Thank you, you helped me so much!"}],
+   note:"This is a complete navigation exchange. Listen to the whole thing first, then practise each part separately.",
+   q:"How do you ask 'How many stops?'",opts:["Как добраться?","Сколько остановок?","Выходите здесь","Линия два"],ans:"Сколько остановок?"}
+];
+
+// LEVEL 10 LESSONS — Health and Feelings
+const L10=[
+  {id:1,title:"Emotions",type:"Learn",obj:"Express a range of emotions clearly and naturally in Russian.",
+   audio:[{ru:"счастливый / счастливая",en:"happy (m/f)"},{ru:"грустный / грустная",en:"sad (m/f)"},{ru:"злой / злая",en:"angry (m/f)"},{ru:"усталый / усталая",en:"tired (m/f)"},{ru:"взволнованный",en:"excited / nervous"}],
+   note:"Emotion adjectives change ending by gender. Listen to both forms and notice the difference — the root stays the same.",
+   q:"Which word means 'tired'?",opts:["счастливый","злой","грустный","усталый"],ans:"усталый"},
+  {id:2,title:"Body Parts",type:"Build",obj:"Name key body parts to describe symptoms and understand health questions.",
+   audio:[{ru:"голова",en:"head"},{ru:"живот",en:"stomach / tummy"},{ru:"спина",en:"back"},{ru:"горло",en:"throat"},{ru:"нога",en:"leg / foot"}],
+   note:"Body words are the core of any health conversation. Repeat each one and point to that part of your body as you say it.",
+   q:"Which word means 'throat'?",opts:["голова","живот","нога","горло"],ans:"горло"},
+  {id:3,title:"Saying You Feel Ill",type:"Speak",obj:"Explain symptoms, describe pain and ask for medicine or help.",
+   audio:[{ru:"Мне плохо",en:"I feel unwell"},{ru:"У меня болит голова",en:"I have a headache"},{ru:"У меня температура",en:"I have a fever"},{ru:"Мне нужно к врачу",en:"I need to see a doctor"},{ru:"Дайте мне таблетку",en:"Please give me a tablet"}],
+   note:"These phrases could be essential in a real situation. Practise them until they come out clearly and immediately.",
+   q:"How do you say 'I have a headache'?",opts:["Мне плохо","Мне нужно к врачу","У меня болит голова","У меня температура"],ans:"У меня болит голова"},
+  {id:4,title:"At the Pharmacy",type:"Learn",obj:"Ask for medicine, describe a symptom and understand a pharmacist.",
+   audio:[{ru:"Есть что-нибудь от кашля?",en:"Do you have anything for a cough?"},{ru:"От головной боли",en:"For a headache"},{ru:"Принимать три раза в день",en:"Take three times a day"},{ru:"Аллергии есть?",en:"Do you have any allergies?"},{ru:"Без рецепта",en:"Without a prescription"}],
+   note:"Pharmacy phrases are short and direct. Listen for the question pattern — Есть что-нибудь от...? is very useful.",
+   q:"How do you ask for something for a cough?",opts:["Без рецепта","От головной боли","Есть что-нибудь от кашля?","Аллергии есть?"],ans:"Есть что-нибудь от кашля?"},
+  {id:5,title:"Health Conversation",type:"Chat",obj:"Describe how you feel and explain a health problem in a full exchange.",
+   audio:[{ru:"Как ты себя чувствуешь?",en:"How are you feeling?"},{ru:"Мне нехорошо — болит живот",en:"I feel bad — my stomach hurts"},{ru:"Ты ел сегодня?",en:"Did you eat today?"},{ru:"Да, но мне всё равно плохо",en:"Yes, but I still feel bad"},{ru:"Тебе нужно отдохнуть",en:"You need to rest"}],
+   note:"Listen to how concern and care sound in Russian. Then practise describing your own state using the same structure.",
+   q:"How do you ask 'How are you feeling?'",opts:["Как дела?","Мне плохо","Как ты себя чувствуешь?","Ты ел сегодня?"],ans:"Как ты себя чувствуешь?"}
+];
+
+// LEVEL 11 LESSONS — Hobbies and Free Time
+const L11=[
+  {id:1,title:"Sports and Activities",type:"Learn",obj:"Name popular sports and say which ones you play or watch.",
+   audio:[{ru:"футбол",en:"football / soccer"},{ru:"теннис",en:"tennis"},{ru:"плавание",en:"swimming"},{ru:"танцы",en:"dancing"},{ru:"бег",en:"running"}],
+   note:"Many Russian sport words sound familiar. Spot the ones that are close to English as you listen and repeat.",
+   q:"Which word means 'swimming'?",opts:["футбол","бег","танцы","плавание"],ans:"плавание"},
+  {id:2,title:"Music and Arts",type:"Build",obj:"Talk about music, art and creative hobbies using key vocabulary.",
+   audio:[{ru:"рисовать",en:"to draw / paint"},{ru:"петь",en:"to sing"},{ru:"играть на гитаре",en:"to play guitar"},{ru:"читать",en:"to read"},{ru:"фотографировать",en:"to take photos"}],
+   note:"Creative hobby verbs are expressive in Russian. Listen to the infinitive ending -ть and repeat each verb clearly.",
+   q:"Which verb means 'to sing'?",opts:["рисовать","читать","фотографировать","петь"],ans:"петь"},
+  {id:3,title:"Expressing Preferences",type:"Speak",obj:"Say what you enjoy, prefer and want to try using natural phrases.",
+   audio:[{ru:"Я обожаю...",en:"I adore / absolutely love..."},{ru:"Я предпочитаю...",en:"I prefer..."},{ru:"Мне нравится больше всего",en:"I like most of all"},{ru:"Я хочу попробовать",en:"I want to try"},{ru:"Это не моё",en:"That's not my thing"}],
+   note:"These phrases move you beyond simple 'I like' into real expressive language. Practise them with your actual hobbies.",
+   q:"Which phrase means 'I prefer'?",opts:["Я обожаю","Это не моё","Я хочу попробовать","Я предпочитаю"],ans:"Я предпочитаю"},
+  {id:4,title:"Free Time Phrases",type:"Learn",obj:"Talk about how you spend your free time and weekend plans.",
+   audio:[{ru:"В свободное время я...",en:"In my free time I..."},{ru:"В выходные я обычно...",en:"At the weekend I usually..."},{ru:"Я провожу время с друзьями",en:"I spend time with friends"},{ru:"Я смотрю сериалы",en:"I watch TV series"},{ru:"Я люблю гулять на свежем воздухе",en:"I love walking in the fresh air"}],
+   note:"These are authentic conversation starters. Listen to the natural rhythm and practise filling in your own activities.",
+   q:"Which phrase means 'In my free time I...'?",opts:["В выходные я","Я смотрю сериалы","В свободное время я...","Я провожу время"],ans:"В свободное время я..."},
+  {id:5,title:"Hobbies Conversation",type:"Chat",obj:"Have a natural conversation about hobbies, sports and how you relax.",
+   audio:[{ru:"Чем ты увлекаешься?",en:"What are you into? / What are your hobbies?"},{ru:"Я увлекаюсь музыкой и теннисом",en:"I am into music and tennis"},{ru:"Ты часто играешь в теннис?",en:"Do you play tennis often?"},{ru:"Да, три раза в неделю",en:"Yes, three times a week"},{ru:"Это здорово! Я тоже хочу попробовать",en:"That's great! I want to try too"}],
+   note:"Listen to how enthusiastically this exchange flows. Practise using your real hobbies in place of the ones given.",
+   q:"How do you ask 'What are your hobbies?'",opts:["Как дела?","Ты часто играешь?","Чем ты увлекаешься?","Что ты делаешь?"],ans:"Чем ты увлекаешься?"}
+];
+
+// LEVEL 12 LESSONS — Real Conversations
+const L12=[
+  {id:1,title:"Keeping a Conversation Going",type:"Learn",obj:"Use fillers, follow-up questions and reactions to sustain dialogue.",
+   audio:[{ru:"Правда?",en:"Really? / Is that so?"},{ru:"Интересно!",en:"Interesting!"},{ru:"Расскажи подробнее",en:"Tell me more"},{ru:"Я понимаю, что ты имеешь в виду",en:"I understand what you mean"},{ru:"А что потом?",en:"And what happened next?"}],
+   note:"These small phrases are what make conversation feel real. Listen to how they keep dialogue alive and natural.",
+   q:"Which phrase means 'Tell me more'?",opts:["Правда?","А что потом?","Интересно!","Расскажи подробнее"],ans:"Расскажи подробнее"},
+  {id:2,title:"Agreeing and Disagreeing",type:"Build",obj:"Politely agree, disagree and express an opinion in Russian.",
+   audio:[{ru:"Я согласен / согласна",en:"I agree (m/f)"},{ru:"Я не согласен / не согласна",en:"I disagree (m/f)"},{ru:"По-моему...",en:"In my opinion..."},{ru:"Мне кажется, что...",en:"It seems to me that..."},{ru:"Ты прав / права",en:"You are right (m/f)"}],
+   note:"Polite disagreement is a real skill. Notice how По-моему and Мне кажется soften an opinion — very useful in Russian.",
+   q:"Which phrase means 'In my opinion'?",opts:["Я согласна","Ты права","Мне кажется","По-моему"],ans:"По-моему"},
+  {id:3,title:"Asking for Clarification",type:"Speak",obj:"Ask for repetition, simpler language and check your understanding.",
+   audio:[{ru:"Можете повторить?",en:"Can you repeat that?"},{ru:"Что вы имеете в виду?",en:"What do you mean?"},{ru:"Скажите проще, пожалуйста",en:"Please say it more simply"},{ru:"Правильно ли я понял/поняла?",en:"Did I understand correctly? (m/f)"},{ru:"То есть...",en:"That is to say... / So you mean..."}],
+   note:"Never feel embarrassed to ask for clarification — native speakers appreciate it. Practise these until they're instinctive.",
+   q:"How do you ask 'Can you repeat that?'",opts:["Что вы имеете в виду?","То есть...","Скажите проще","Можете повторить?"],ans:"Можете повторить?"},
+  {id:4,title:"Talking About Plans",type:"Learn",obj:"Ask about and describe plans for today, this weekend and the future.",
+   audio:[{ru:"Что ты делаешь сегодня?",en:"What are you doing today?"},{ru:"Я собираюсь...",en:"I am planning / going to..."},{ru:"Хочешь пойти вместе?",en:"Do you want to go together?"},{ru:"Давай встретимся в пять",en:"Let's meet at five"},{ru:"Договорились!",en:"It's a deal! / Agreed!"}],
+   note:"Making plans is one of the most common real conversations. Listen to the natural excited tone and practise each line.",
+   q:"Which phrase means 'It's a deal!'?",opts:["Я собираюсь","Хочешь пойти?","Давай встретимся","Договорились!"],ans:"Договорились!"},
+  {id:5,title:"Multi-Turn Dialogue",type:"Chat",obj:"Hold a multi-exchange conversation that changes topics naturally.",
+   audio:[{ru:"Как прошёл твой день?",en:"How was your day?"},{ru:"Отлично! Я была в кино",en:"Great! I went to the cinema"},{ru:"Правда? Что смотрела?",en:"Really? What did you see?"},{ru:"Новый фильм про космос. Очень интересно!",en:"A new film about space. Very interesting!"},{ru:"Я тоже хочу посмотреть!",en:"I want to see it too!"}],
+   note:"Notice how the topic shifts naturally from greeting to plans. This is real multi-turn conversation — practise all five lines.",
+   q:"How do you say 'How was your day?'",opts:["Как дела?","Что смотрела?","Как прошёл твой день?","Правда?"],ans:"Как прошёл твой день?"}
+];
+
+// LEVEL 13 LESSONS — Past Events
+const L13=[
+  {id:1,title:"Past Tense — To Be",type:"Learn",obj:"Form and use the Russian past tense of быть (to be) correctly.",
+   audio:[{ru:"Я был / была",en:"I was (m/f)"},{ru:"Он был",en:"He was"},{ru:"Она была",en:"She was"},{ru:"Мы были",en:"We were"},{ru:"Вчера я была дома",en:"Yesterday I was at home (f)"}],
+   note:"Russian past tense agrees with gender, not person. Listen carefully — был for males, была for females, были for plurals.",
+   q:"Which form means 'I was' for a girl?",opts:["я был","он был","мы были","я была"],ans:"я была"},
+  {id:2,title:"Key Past Tense Verbs",type:"Build",obj:"Use the past tense of the most common Russian verbs.",
+   audio:[{ru:"говорил / говорила",en:"spoke (m/f)"},{ru:"смотрел / смотрела",en:"watched (m/f)"},{ru:"ел / ела",en:"ate (m/f)"},{ru:"пошёл / пошла",en:"went (m/f)"},{ru:"видел / видела",en:"saw (m/f)"}],
+   note:"Notice how every verb has a male and female past form. The female form nearly always ends in -ла. Listen and repeat both.",
+   q:"Which means 'she went'?",opts:["пошёл","говорила","видел","пошла"],ans:"пошла"},
+  {id:3,title:"Time Expressions",type:"Speak",obj:"Sequence past events using time words and connectors.",
+   audio:[{ru:"вчера",en:"yesterday"},{ru:"на прошлой неделе",en:"last week"},{ru:"в прошлом году",en:"last year"},{ru:"сначала... потом...",en:"first... then..."},{ru:"в конце концов",en:"in the end / eventually"}],
+   note:"Time expressions are the glue of past narration. Practise putting them at the start of sentences — that is the natural Russian position.",
+   q:"Which phrase means 'last week'?",opts:["вчера","в прошлом году","в конце концов","на прошлой неделе"],ans:"на прошлой неделе"},
+  {id:4,title:"Telling a Short Story",type:"Learn",obj:"String past events together into a short, clear spoken narrative.",
+   audio:[{ru:"Вчера произошло кое-что интересное",en:"Yesterday something interesting happened"},{ru:"Сначала я пошла в магазин",en:"First I went to the shop"},{ru:"Потом я встретила подругу",en:"Then I met a friend"},{ru:"Мы поговорили и выпили кофе",en:"We chatted and had coffee"},{ru:"Это был отличный день!",en:"It was a great day!"}],
+   note:"Listen to how this mini-story flows from start to finish. Then try telling a simple story about your own yesterday.",
+   q:"Which phrase means 'Then I met a friend'?",opts:["Сначала я пошла","Это был отличный день","Потом я встретила подругу","Вчера произошло"],ans:"Потом я встретила подругу"},
+  {id:5,title:"Past Events Conversation",type:"Chat",obj:"Narrate and respond to a story about a real past experience.",
+   audio:[{ru:"Что ты делала в выходные?",en:"What did you do at the weekend?"},{ru:"В субботу я ходила на концерт",en:"On Saturday I went to a concert"},{ru:"Как тебе понравилось?",en:"Did you enjoy it?"},{ru:"Очень! Певица пела потрясающе",en:"Very much! The singer sang amazingly"},{ru:"Я так тебе завидую!",en:"I am so jealous!"}],
+   note:"This is a natural past-events exchange. Notice how Как тебе понравилось? is the standard 'Did you enjoy it?' — memorise it.",
+   q:"How do you ask 'Did you enjoy it?'",opts:["Что ты делала?","Как тебе понравилось?","В субботу ты ходила?","Певица пела?"],ans:"Как тебе понравилось?"}
+];
+
+// LEVEL 14 LESSONS — Future Plans and Goals
+const L14=[
+  {id:1,title:"Future with буду",type:"Learn",obj:"Form the near future in Russian using буду + infinitive.",
+   audio:[{ru:"Я буду...",en:"I will / I am going to..."},{ru:"Он будет учиться",en:"He will study"},{ru:"Она будет работать",en:"She will work"},{ru:"Мы будем путешествовать",en:"We will travel"},{ru:"Что ты будешь делать?",en:"What will you be doing?"}],
+   note:"Буду + infinitive is the simplest way to talk about the future in Russian. Listen to how буду changes for different pronouns.",
+   q:"Which phrase means 'What will you be doing?'",opts:["Что ты делала?","Что ты будешь делать?","Что ты хочешь?","Что ты делаешь?"],ans:"Что ты будешь делать?"},
+  {id:2,title:"Making Invitations",type:"Build",obj:"Invite someone to an event and respond to an invitation politely.",
+   audio:[{ru:"Хочешь пойти на концерт?",en:"Do you want to go to a concert?"},{ru:"Я с удовольствием!",en:"I would love to! / With pleasure!"},{ru:"К сожалению, не могу",en:"Unfortunately I can't"},{ru:"Может быть в следующий раз",en:"Maybe next time"},{ru:"Давай встретимся у входа",en:"Let's meet at the entrance"}],
+   note:"These phrases cover the full invitation exchange. Notice how С удовольствием sounds warm and К сожалению sounds genuinely regretful.",
+   q:"How do you say 'With pleasure!'?",opts:["К сожалению","Может быть","Я с удовольствием!","Давай встретимся"],ans:"Я с удовольствием!"},
+  {id:3,title:"Dreams and Goals",type:"Speak",obj:"Describe your ambitions, dreams and long-term goals in Russian.",
+   audio:[{ru:"Я мечтаю о...",en:"I dream of..."},{ru:"Моя цель — ...",en:"My goal is..."},{ru:"Я хочу стать...",en:"I want to become..."},{ru:"Я надеюсь, что...",en:"I hope that..."},{ru:"В будущем я планирую",en:"In the future I plan to"}],
+   note:"Dream and goal phrases open up deep personal conversation. Practise filling in your own dreams after each phrase.",
+   q:"Which phrase means 'I dream of...'?",opts:["Моя цель","Я надеюсь","В будущем","Я мечтаю о..."],ans:"Я мечтаю о..."},
+  {id:4,title:"Intentions and Promises",type:"Learn",obj:"Express firm intentions and make promises using хочу and собираюсь.",
+   audio:[{ru:"Я собираюсь изучить русский",en:"I intend to learn Russian"},{ru:"Я обещаю",en:"I promise"},{ru:"Я точно сделаю это",en:"I will definitely do it"},{ru:"Я стараюсь каждый день",en:"I try every day"},{ru:"У меня получится!",en:"I will manage it! / I can do it!"}],
+   note:"Intention and promise phrases show confidence and commitment. Собираюсь is stronger than хочу — use it for firm plans.",
+   q:"Which phrase means 'I promise'?",opts:["Я мечтаю","Я стараюсь","Я обещаю","У меня получится"],ans:"Я обещаю"},
+  {id:5,title:"Future Plans Conversation",type:"Chat",obj:"Discuss future plans, goals and invitations in a natural exchange.",
+   audio:[{ru:"Что ты планируешь после школы?",en:"What are you planning after school?"},{ru:"Я хочу поступить в университет",en:"I want to get into university"},{ru:"Какую специальность?",en:"What subject / major?"},{ru:"Я мечтаю стать врачом",en:"I dream of becoming a doctor"},{ru:"Ты точно добьёшься успеха!",en:"You will definitely succeed!"}],
+   note:"This is a genuinely inspiring exchange. Listen to the encouragement at the end — Ты точно добьёшься успеха is wonderful to hear.",
+   q:"How do you say 'I want to get into university'?",opts:["Я мечтаю стать врачом","Я обещаю учиться","Я хочу поступить в университет","Я собираюсь работать"],ans:"Я хочу поступить в университет"}
+];
+
+// LEVEL 15 LESSONS — Russian Expedition Finale
+const L15=[
+  {id:1,title:"A Day in Russia — Morning",type:"Learn",obj:"Describe a full Russian morning using all vocabulary from Levels 1–8.",
+   audio:[{ru:"Доброе утро! Как спалось?",en:"Good morning! How did you sleep?"},{ru:"Хорошо спалось, спасибо",en:"I slept well, thank you"},{ru:"Что будем делать сегодня?",en:"What shall we do today?"},{ru:"Сначала позавтракаем",en:"First let's have breakfast"},{ru:"Потом пойдём в центр города",en:"Then let's go to the city centre"}],
+   note:"This is real Russian as spoken between friends in the morning. Listen to the natural warmth and pace — then repeat the whole sequence.",
+   q:"How do you ask 'How did you sleep?'",opts:["Как дела?","Как спалось?","Что делаешь?","Как ты себя чувствуешь?"],ans:"Как спалось?"},
+  {id:2,title:"A Day in Russia — Getting Around",type:"Build",obj:"Navigate transport, buy tickets and find your destination using Levels 9 vocabulary.",
+   audio:[{ru:"Нам нужно на Красную площадь",en:"We need to get to Red Square"},{ru:"Садитесь на метро, три остановки",en:"Take the metro, three stops"},{ru:"Выходите на станции Охотный ряд",en:"Get off at Okhotny Ryad station"},{ru:"Извините, вы не подскажете...",en:"Excuse me, could you tell me..."},{ru:"Мы почти пришли!",en:"We are almost there!"}],
+   note:"Real metro navigation in Moscow. Listen for station names and direction cues — these are the same patterns you learned in Level 9.",
+   q:"Which phrase means 'We need to get to Red Square'?",opts:["Выходите здесь","Три остановки","Нам нужно на Красную площадь","Садитесь на метро"],ans:"Нам нужно на Красную площадь"},
+  {id:3,title:"A Day in Russia — Café and Shopping",type:"Speak",obj:"Order food, shop for souvenirs and handle money using Levels 5 and 8 skills.",
+   audio:[{ru:"Мне борщ и чай, пожалуйста",en:"Borsch and tea for me, please"},{ru:"Сколько стоит этот сувенир?",en:"How much does this souvenir cost?"},{ru:"Это слишком дорого. Можно дешевле?",en:"This is too expensive. Can it be cheaper?"},{ru:"Хорошо, договорились!",en:"OK, agreed!"},{ru:"Большое спасибо, до свидания!",en:"Thank you very much, goodbye!"}],
+   note:"Borsch, souvenirs, bargaining — this is authentic Russian daily life. Notice how all your earlier skills come together here.",
+   q:"How do you ask if something can be cheaper?",opts:["Сколько стоит?","Это вкусно","Я возьму это","Можно дешевле?"],ans:"Можно дешевле?"},
+  {id:4,title:"A Day in Russia — Meeting People",type:"Learn",obj:"Make conversation with locals using the full range of Levels 1–13 speaking skills.",
+   audio:[{ru:"Вы первый раз в России?",en:"Is this your first time in Russia?"},{ru:"Да, я давно мечтала приехать",en:"Yes, I have long dreamed of coming"},{ru:"Как вам нравится Москва?",en:"How do you like Moscow?"},{ru:"Это потрясающий город!",en:"It is an amazing city!"},{ru:"Приезжайте ещё!",en:"Come again!"}],
+   note:"This is the crowning exchange of the expedition. Every phrase here uses skills from across the full 15 levels. Practise until it flows.",
+   q:"How do you ask 'Is this your first time in Russia?'",opts:["Как вам нравится?","Приезжайте ещё!","Вы первый раз в России?","Как спалось?"],ans:"Вы первый раз в России?"},
+  {id:5,title:"Expedition Complete! — Final Review",type:"Chat",obj:"Combine all 15 levels of Russian in one final celebratory conversation.",
+   audio:[{ru:"Поздравляю! Ты прошла весь курс!",en:"Congratulations! You completed the whole course!"},{ru:"Спасибо! Это было непросто",en:"Thank you! It wasn't easy"},{ru:"Твой русский стал намного лучше",en:"Your Russian has got much better"},{ru:"Я буду продолжать учиться",en:"I will keep learning"},{ru:"Удачи тебе в изучении русского!",en:"Good luck with learning Russian!"}],
+   note:"You have reached the end of the Russian Expedition. Listen to this final exchange, then say it all aloud — every word is yours now.",
+   q:"How do you say 'I will keep learning'?",opts:["Это было непросто","Спасибо за помощь","Я буду продолжать учиться","Удачи тебе!"],ans:"Я буду продолжать учиться"}
+];
+
+const ALL_LEVELS_LESSONS={1:L1,2:L2,3:L3,4:L4,5:L5,6:L6,7:L7,8:L8,9:L9,10:L10,11:L11,12:L12,13:L13,14:L14,15:L15};
+
+// CHAT ROUTES — Conversation Simulator
+const CHAT_ROUTES={
+  intro:{label:"Self-Intro",icon:"👋",steps:[
+    {bot:"Привет! Как тебя зовут?",hint:"Use: Меня зовут …",opts:["Меня зовут Анна.","Спасибо.","Пока.","Нет."],ok:"Меня зовут Анна.",model:"Меня зовут Анна. Очень приятно!"},
+    {bot:"Ты говоришь по-русски?",hint:"A beginner answer: Немного.",opts:["Немного.","Меня зовут школа.","Она семья.","До свидания."],ok:"Немного.",model:"Немного, но я учусь каждый день."},
+    {bot:"Откуда ты?",hint:"Use: Я из …",opts:["Я из Техаса.","Спасибо.","Привет.","Ты из книги."],ok:"Я из Техаса.",model:"Я из Техаса. А ты? Ты из России?"}
+  ]},
+  cafe:{label:"☕ Café",icon:"☕",steps:[
+    {bot:"Здравствуйте! Что вы хотите?",hint:"Order something: Я хочу кофе, пожалуйста.",opts:["Я хочу кофе, пожалуйста.","Меня зовут Анна.","Нет, спасибо.","Я из Техаса."],ok:"Я хочу кофе, пожалуйста.",model:"Я хочу кофе, пожалуйста. Сколько стоит?"},
+    {bot:"Молоко или сахар?",hint:"'Milk please' = молоко, пожалуйста.",opts:["Молоко, пожалуйста.","Я не понимаю.","Нет, собака.","Привет, музыка."],ok:"Молоко, пожалуйста.",model:"Молоко, пожалуйста. Спасибо большое!"},
+    {bot:"Это всё?",hint:"'Yes, that's all' = Да, это всё.",opts:["Да, это всё.","Нет, ракетка.","Я из Техаса.","Привет, матч."],ok:"Да, это всё.",model:"Да, это всё. Спасибо!"}
+  ]},
+  store:{label:"🛍️ Store",icon:"🛍️",steps:[
+    {bot:"Вам помочь? Что вы ищете?",hint:"'I am looking for shoes' = Я ищу обувь.",opts:["Я ищу обувь.","Спасибо, пока.","Я из Техаса.","Нет, кофе."],ok:"Я ищу обувь.",model:"Я ищу обувь. Есть кроссовки?"},
+    {bot:"Какой размер?",hint:"'My size is 38' = У меня размер 38.",opts:["У меня размер 38.","Я не знаю.","Нет, матч.","Привет, магазин."],ok:"У меня размер 38.",model:"У меня размер 38. Покажите, пожалуйста!"},
+    {bot:"Вот эти! Нравятся?",hint:"'Yes, I like them' = Да, мне нравятся.",opts:["Да, мне нравятся!","Нет, собака.","Я из Техаса.","Привет, стрижка."],ok:"Да, мне нравятся!",model:"Да, очень нравятся! Сколько стоит?"}
+  ]},
+  family:{label:"👨‍👩‍👧 Family",icon:"👨‍👩‍👧",steps:[
+    {bot:"Расскажи о своей семье. Есть братья или сёстры?",hint:"'I have a sister' = У меня есть сестра.",opts:["У меня есть сестра.","Я из Техаса.","Нет, кофе.","Привет, матч."],ok:"У меня есть сестра.",model:"Да, у меня есть сестра. Её зовут Саша."},
+    {bot:"Как зовут твою маму?",hint:"Use: Мою маму зовут …",opts:["Мою маму зовут Мария.","Нет, магазин.","Я не понимаю.","Привет, бабушка."],ok:"Мою маму зовут Мария.",model:"Мою маму зовут Мария. Она очень добрая!"},
+    {bot:"Твоя семья большая?",hint:"'Yes, my family is big' = Да, моя семья большая.",opts:["Да, моя семья большая!","Нет, ракетка.","Матч победа.","Привет, дедушка."],ok:"Да, моя семья большая!",model:"Да, у меня большая семья — я очень люблю их!"}
+  ]},
+  dogs:{label:"🐾 Dogs",icon:"🐾",steps:[
+    {bot:"У тебя есть собака?",hint:"'Yes, I have a dog' = Да, у меня есть собака.",opts:["Да, у меня есть собака.","Я из Техаса.","Нет, спасибо.","Она музыка."],ok:"Да, у меня есть собака.",model:"Да, у меня есть собака. Она очень милая!"},
+    {bot:"Как зовут твою собаку?",hint:"Use: Её зовут …",opts:["Её зовут Белла.","Я из Техаса.","Спасибо, хорошо.","Нет, музыка."],ok:"Её зовут Белла.",model:"Её зовут Белла. Я гуляю с ней каждый день."},
+    {bot:"Ты любишь собак?",hint:"Start with Да, очень or Нет.",opts:["Да, очень люблю!","Я из собака.","Здравствуйте, размер.","Нет, музыка."],ok:"Да, очень люблю!",model:"Да, я очень люблю собак. Они самые верные друзья!"}
+  ]},
+  music:{label:"🎵 Music",icon:"🎵",steps:[
+    {bot:"Ты любишь поп-музыку?",hint:"'Yes, I love pop music.'",opts:["Да, я люблю поп-музыку!","Нет, собака.","Я из концерт.","Спасибо, туфли."],ok:"Да, я люблю поп-музыку!",model:"Да, я очень люблю поп-музыку и концерты!"},
+    {bot:"Какая твоя любимая певица?",hint:"My favourite singer = Моя любимая певица …",opts:["Моя любимая певица Тейлор!","Меня зовут история.","Она кроссовки.","Пожалуйста, теннис."],ok:"Моя любимая певица Тейлор!",model:"Моя любимая певица Тейлор Свифт. Её песни очень красивые!"},
+    {bot:"Ты слушаешь музыку каждый день?",hint:"'Yes every day' = Да, каждый день.",opts:["Да, каждый день!","Нет, ракетка.","Я из магазин.","Очень приятно, река."],ok:"Да, каждый день!",model:"Да, каждый день после школы я слушаю музыку."}
+  ]}
+};
+
+// GAME ARCADE — 5 mini-games
+const GAME_DECKS={
+  wordmatch:{title:"Word Match Sprint",desc:"Match Russian words to their English meanings.",cards:[
+    {q:"What does 'Спасибо' mean?",opts:["Please","Thank you","Goodbye","Sorry"],ans:"Thank you",exp:"Спасибо = thank you. One of the most useful Russian words!"},
+    {q:"What does 'Привет' mean?",opts:["Hello","Goodbye","Thank you","Please"],ans:"Hello",exp:"Привет = hi/hello (informal). Use with friends and family."},
+    {q:"What does 'Пожалуйста' mean?",opts:["Thank you","Excuse me","Please / You're welcome","Goodbye"],ans:"Please / You're welcome",exp:"Пожалуйста works as both 'please' and 'you're welcome'!"},
+    {q:"What does 'Нет' mean?",opts:["Yes","Maybe","No","Please"],ans:"No",exp:"Нет = no. Its opposite Да means yes."},
+    {q:"What does 'Семья' mean?",opts:["Dog","Music","School","Family"],ans:"Family",exp:"Семья = family. A very important word in Russian culture!"}
+  ]},
+  builder:{title:"Phrase Builder",desc:"Choose the word that correctly completes the Russian phrase.",cards:[
+    {q:"Меня ___ Анна. (My name is Anna)",opts:["зовут","любит","есть","говорит"],ans:"зовут",exp:"Меня зовут = My name is. Literally 'They call me.'"},
+    {q:"Я ___ Техаса. (I am from Texas)",opts:["из","в","на","по"],ans:"из",exp:"Я из … = I am from … Из means 'from'."},
+    {q:"У меня ___ собака. (I have a dog)",opts:["нет","есть","нравится","зовут"],ans:"есть",exp:"У меня есть = I have. Literally 'By me there is.'"},
+    {q:"Как тебя ___? (What is your name?)",opts:["зовут","любит","есть","говорит"],ans:"зовут",exp:"Как тебя зовут? = What is your name? Same verb as Меня зовут!"},
+    {q:"Моя ___ очень добрая. (My mom is very kind)",opts:["папа","брат","мама","сын"],ans:"мама",exp:"Мама = mom. Моя мама = my mom (feminine possessive)."}
+  ]},
+  pronouns:{title:"Pronoun Power",desc:"Choose the correct Russian pronoun.",cards:[
+    {q:"Which pronoun means 'I'?",opts:["ты","он","я","она"],ans:"я",exp:"Я = I. Always written in lowercase in Russian (unlike English 'I')."},
+    {q:"Which pronoun means 'she'?",opts:["он","мы","ты","она"],ans:"она",exp:"Она = she. Он = he. Notice the pattern!"},
+    {q:"Which word means 'my' for a feminine noun?",opts:["мой","моя","его","её"],ans:"моя",exp:"Моя is used before feminine nouns. Мой is used for masculine."},
+    {q:"'Your' (informal, masculine) in Russian is:",opts:["его","её","твой","наш"],ans:"твой",exp:"Твой = your (informal, masculine). Use with friends."},
+    {q:"Which means 'we'?",opts:["они","вы","мы","он"],ans:"мы",exp:"Мы = we. Они = they. Вы = you (formal/plural)."}
+  ]},
+  listening:{title:"Listening Detective",desc:"Read the clue and identify the correct Russian word.",cards:[
+    {q:"This word is used in formal situations as a greeting. It has many syllables.",opts:["Привет","Пока","Здравствуйте","Спасибо"],ans:"Здравствуйте",exp:"Здравствуйте is the long formal greeting — great for meeting adults!"},
+    {q:"This is the Russian word for a female singer or performer.",opts:["песня","музыка","певица","концерт"],ans:"певица",exp:"Певица = female singer. From петь = to sing."},
+    {q:"This family word describes your father's mother.",opts:["мама","тётя","сестра","бабушка"],ans:"бабушка",exp:"Бабушка = grandmother. One of the most beloved Russian words!"},
+    {q:"This survival phrase means 'speak more slowly'.",opts:["Я не понимаю","Говорите медленнее","Помогите","Повторите"],ans:"Говорите медленнее",exp:"Говорите медленнее — essential if someone speaks too fast!"},
+    {q:"This word for 'yes' is strong, short and direct in Russian.",opts:["Может быть","Конечно","Нет","Да"],ans:"Да",exp:"Да = yes! Short, direct and powerful. Its opposite is Нет."}
+  ]},
+  storyrace:{title:"Story Order Race",desc:"Choose what comes NEXT in the conversation.",cards:[
+    {q:"You say: 'Привет!' The other person replies: 'Привет!' What do you say next?",opts:["До свидания","Как тебя зовут?","Нет, спасибо","Я не понимаю"],ans:"Как тебя зовут?",exp:"After greetings, it's natural to ask someone's name!"},
+    {q:"You asked for coffee. The waiter says 'Молоко или сахар?' You want milk. You say:",opts:["Нет, спасибо","Это всё","Молоко, пожалуйста","Я не понимаю"],ans:"Молоко, пожалуйста",exp:"Молоко, пожалуйста = milk, please. Always polite!"},
+    {q:"Someone says 'Спасибо!' You respond with:",opts:["Извините","До свидания","Пожалуйста","Я не понимаю"],ans:"Пожалуйста",exp:"Пожалуйста is the natural response to Спасибо!"},
+    {q:"You introduced yourself. Now you ask the other person:",opts:["Пока!","А ты? Как тебя зовут?","Нет, спасибо","Я из Техаса"],ans:"А ты? Как тебя зовут?",exp:"А ты? means 'And you?' — a great conversation extender!"},
+    {q:"The store clerk asks 'Вам помочь?' (Can I help you?) You say:",opts:["До свидания","Нет, кофе","Да, я ищу обувь","Я не понимаю"],ans:"Да, я ищу обувь",exp:"Да, я ищу … = Yes, I'm looking for … Perfect store phrase!"}
+  ]}
+};
+
+const GAME_IDS=Object.keys(GAME_DECKS);
+
+// MISSIONS
+const MISSIONS=[
+  {id:"dogs",title:"Dogs & Pets",icon:"🐾",level:2,
+   vocab:[{ru:"собака",en:"dog"},{ru:"щенок",en:"puppy"},{ru:"гулять",en:"to walk"},{ru:"кормить",en:"to feed"},{ru:"играть",en:"to play"}],
+   scenario:"Describe your dog and how you care for a pet.",
+   chat:[
+    {bot:"У тебя есть собака?",hint:"Yes, I have a dog.",opts:["Да, у меня есть собака.","Нет, у меня нет.","Я люблю кошек.","Может быть."],ok:"Да, у меня есть собака.",model:"Да, у меня есть собака. Её зовут Белла."},
+    {bot:"Как зовут твою собаку?",hint:"Use: Её зовут …",opts:["Её зовут Белла.","Я из Техаса.","Спасибо.","Нет, музыка."],ok:"Её зовут Белла.",model:"Её зовут Белла. Она очень милая!"},
+    {bot:"Ты любишь гулять с собакой?",hint:"Yes, I love walking the dog.",opts:["Да, я люблю гулять с собакой.","Нет, спасибо.","Она кормить.","Привет, щенок."],ok:"Да, я люблю гулять с собакой.",model:"Да, я люблю гулять с собакой каждый день."}
+   ],
+   game:[
+    {q:"'Puppy' in Russian:",opts:["собака","щенок","играть","кормить"],ans:"щенок",exp:"Щенок = puppy! A very cute word."},
+    {q:"'To walk' in Russian:",opts:["кормить","играть","гулять","собака"],ans:"гулять",exp:"Гулять = to walk / go for a stroll."},
+    {q:"'To feed' in Russian:",opts:["играть","гулять","щенок","кормить"],ans:"кормить",exp:"Кормить = to feed."}
+   ],
+  },
+  {id:"tennis",title:"Tennis",icon:"🎾",level:4,
+   vocab:[{ru:"ракетка",en:"racket"},{ru:"теннис",en:"tennis"},{ru:"матч",en:"match"},{ru:"тренировка",en:"training"},{ru:"победа",en:"victory"}],
+   scenario:"Talk about tennis practice and a match.",
+   chat:[
+    {bot:"Ты играешь в теннис?",hint:"Yes, I play tennis.",opts:["Да, я играю в теннис.","Нет, собака.","Я из Техаса.","Спасибо, пока."],ok:"Да, я играю в теннис.",model:"Да, я играю в теннис каждую неделю!"},
+    {bot:"У тебя есть ракетка?",hint:"Yes, I have a racket.",opts:["Да, у меня есть ракетка.","Нет, кормить.","Собака играть.","Привет, матч."],ok:"Да, у меня есть ракетка.",model:"Да, у меня есть хорошая ракетка."},
+    {bot:"Ты любишь тренировки?",hint:"Yes, I love training.",opts:["Да, я люблю тренировки.","Нет, теннис.","Матч победа.","Привет, ракетка."],ok:"Да, я люблю тренировки.",model:"Да, я очень люблю тренировки по теннису!"}
+   ],
+   game:[
+    {q:"'Racket' in Russian:",opts:["теннис","ракетка","матч","победа"],ans:"ракетка",exp:"Ракетка = racket!"},
+    {q:"'Victory' in Russian:",opts:["тренировка","теннис","ракетка","победа"],ans:"победа",exp:"Победа = victory. A powerful word!"},
+    {q:"'Match' in Russian:",opts:["победа","тренировка","матч","ракетка"],ans:"матч",exp:"Матч = match — sounds almost the same!"}
+   ],
+  },
+  {id:"music",title:"Pop Music",icon:"🎵",level:11,
+   vocab:[{ru:"музыка",en:"music"},{ru:"певица",en:"female singer"},{ru:"песня",en:"song"},{ru:"слушать",en:"to listen"},{ru:"концерт",en:"concert"}],
+   scenario:"Talk about your favourite songs and concerts.",
+   chat:[
+    {bot:"Ты любишь музыку?",hint:"Yes, I love music.",opts:["Да, я люблю музыку!","Нет, собака.","Я из Техаса.","Спасибо, пока."],ok:"Да, я люблю музыку!",model:"Да, я очень люблю музыку, особенно поп!"},
+    {bot:"Какая твоя любимая певица?",hint:"My favourite singer = Моя любимая певица …",opts:["Моя любимая певица Тейлор.","Нет, теннис.","Собака концерт.","Привет, песня."],ok:"Моя любимая певица Тейлор.",model:"Моя любимая певица Тейлор Свифт. Её песни очень красивые!"},
+    {bot:"Ты ходила на концерт?",hint:"Yes, I went to a concert.",opts:["Да, я ходила на концерт!","Нет, ракетка.","Матч победа.","Привет, слушать."],ok:"Да, я ходила на концерт!",model:"Да, я ходила на концерт в прошлом году!"}
+   ],
+   game:[
+    {q:"'Song' in Russian:",opts:["музыка","концерт","певица","песня"],ans:"песня",exp:"Песня = song!"},
+    {q:"'To listen' in Russian:",opts:["петь","слушать","концерт","певица"],ans:"слушать",exp:"Слушать = to listen."},
+    {q:"'Concert' in Russian:",opts:["песня","музыка","концерт","певица"],ans:"концерт",exp:"Концерт = concert — very similar to English!"}
+   ],
+  },
+  {id:"hair",title:"Hairstyles",icon:"✂️",level:6,
+   vocab:[{ru:"волосы",en:"hair"},{ru:"парикмахер",en:"hairdresser"},{ru:"стрижка",en:"haircut"},{ru:"длинные",en:"long"},{ru:"короткие",en:"short"}],
+   scenario:"Ask for a haircut and describe a hairstyle.",
+   chat:[
+    {bot:"Тебе нравятся твои волосы?",hint:"Yes, I like my hair.",opts:["Да, мне нравятся мои волосы.","Нет, собака.","Я из Техаса.","Спасибо, пока."],ok:"Да, мне нравятся мои волосы.",model:"Да, мне нравятся мои длинные волосы!"},
+    {bot:"Ты хочешь стрижку?",hint:"Yes, I want a haircut.",opts:["Да, я хочу стрижку.","Нет, теннис.","Собака парикмахер.","Привет, матч."],ok:"Да, я хочу стрижку.",model:"Да, я хочу короткую стрижку, пожалуйста!"},
+    {bot:"У тебя длинные или короткие волосы?",hint:"I have long / short hair.",opts:["У меня длинные волосы.","Нет, ракетка.","Матч победа.","Привет, стрижка."],ok:"У меня длинные волосы.",model:"У меня длинные волосы. Я хочу чуть подстричь!"}
+   ],
+   game:[
+    {q:"'Hair' in Russian:",opts:["стрижка","парикмахер","волосы","длинные"],ans:"волосы",exp:"Волосы = hair!"},
+    {q:"'Haircut' in Russian:",opts:["волосы","парикмахер","длинные","стрижка"],ans:"стрижка",exp:"Стрижка = haircut."},
+    {q:"'Hairdresser' in Russian:",opts:["стрижка","волосы","парикмахер","короткие"],ans:"парикмахер",exp:"Парикмахер = hairdresser!"}
+   ],
+  },
+  {id:"shoes",title:"Women's Shoes",icon:"👠",level:8,
+   vocab:[{ru:"обувь",en:"shoes"},{ru:"туфли",en:"heels/dress shoes"},{ru:"кроссовки",en:"sneakers"},{ru:"магазин",en:"store"},{ru:"размер",en:"size"}],
+   scenario:"Shop for shoes and ask about sizes.",
+   chat:[
+    {bot:"Тебе нравится обувь?",hint:"Yes, I like shoes.",opts:["Да, мне нравится обувь!","Нет, собака.","Я из Техаса.","Спасибо, пока."],ok:"Да, мне нравится обувь!",model:"Да, мне очень нравится красивая обувь!"},
+    {bot:"Ты любишь туфли или кроссовки?",hint:"Choose what you prefer!",opts:["Я люблю кроссовки!","Нет, теннис.","Магазин победа.","Привет, размер."],ok:"Я люблю кроссовки!",model:"Я люблю кроссовки — они удобные и красивые!"},
+    {bot:"Какой у тебя размер обуви?",hint:"My size is 38 = У меня размер 38.",opts:["У меня размер 38.","Нет, ракетка.","Матч туфли.","Привет, магазин."],ok:"У меня размер 38.",model:"У меня размер 38. Есть такие туфли в магазине?"}
+   ],
+   game:[
+    {q:"'Sneakers' in Russian:",opts:["туфли","обувь","размер","кроссовки"],ans:"кроссовки",exp:"Кроссовки = sneakers!"},
+    {q:"'Size' in Russian:",opts:["магазин","туфли","размер","кроссовки"],ans:"размер",exp:"Размер = size."},
+    {q:"'Store' in Russian:",opts:["размер","обувь","магазин","туфли"],ans:"магазин",exp:"Магазин = store or shop!"}
+   ],
+  },
+  {id:"texas",title:"Texas History",icon:"🤠",level:9,
+   vocab:[{ru:"Техас",en:"Texas"},{ru:"история",en:"history"},{ru:"город",en:"city"},{ru:"река",en:"river"},{ru:"независимость",en:"independence"}],
+   scenario:"Compare Texas and Russia using simple vocabulary.",
+   chat:[
+    {bot:"Ты из Техаса?",hint:"Yes, I am from Texas.",opts:["Да, я из Техаса!","Нет, собака.","Я из музыка.","Спасибо, пока."],ok:"Да, я из Техаса!",model:"Да, я из Техаса! Это очень большой штат."},
+    {bot:"Техас — большой штат?",hint:"Yes, Texas is very big.",opts:["Да, Техас очень большой!","Нет, ракетка.","История победа.","Привет, река."],ok:"Да, Техас очень большой!",model:"Да, Техас очень большой — больше многих стран мира!"},
+    {bot:"Ты знаешь историю Техаса?",hint:"Yes, I know Texas history a little.",opts:["Да, я немного знаю историю Техаса.","Нет, теннис.","Матч город.","Привет, независимость."],ok:"Да, я немного знаю историю Техаса.",model:"Да, немного. Техас получил независимость в 1836 году."}
+   ],
+   game:[
+    {q:"'History' in Russian:",opts:["город","река","история","независимость"],ans:"история",exp:"История = history — sounds like 'story'!"},
+    {q:"'River' in Russian:",opts:["история","Техас","город","река"],ans:"река",exp:"Река = river."},
+    {q:"'City' in Russian:",opts:["история","независимость","река","город"],ans:"город",exp:"Город = city or town!"}
+   ],
+  },
+  {id:"makeup",title:"Makeup",icon:"💄",level:13,
+   vocab:[{ru:"макияж",en:"makeup"},{ru:"помада",en:"lipstick"},{ru:"зеркало",en:"mirror"},{ru:"кисть",en:"brush"},{ru:"косметика",en:"cosmetics"}],
+   scenario:"Talk about getting ready for a special event.",
+   chat:[
+    {bot:"Ты делаешь макияж?",hint:"Yes, I do makeup.",opts:["Да, я делаю макияж.","Нет, собака.","Я из Техаса.","Спасибо, пока."],ok:"Да, я делаю макияж.",model:"Да, я делаю макияж каждый день!"},
+    {bot:"Твоя любимая помада какого цвета?",hint:"My favourite lipstick is red.",opts:["Моя любимая помада красная!","Нет, кисть.","Зеркало победа.","Привет, косметика."],ok:"Моя любимая помада красная!",model:"Моя любимая помада ярко-красная — очень красиво!"},
+    {bot:"У тебя есть много косметики?",hint:"Yes, I have a lot of cosmetics.",opts:["Да, у меня много косметики!","Нет, ракетка.","Матч помада.","Привет, зеркало."],ok:"Да, у меня много косметики!",model:"Да, у меня очень много косметики и кистей!"}
+   ],
+   game:[
+    {q:"'Lipstick' in Russian:",opts:["кисть","зеркало","косметика","помада"],ans:"помада",exp:"Помада = lipstick!"},
+    {q:"'Mirror' in Russian:",opts:["помада","макияж","зеркало","кисть"],ans:"зеркало",exp:"Зеркало = mirror."},
+    {q:"'Brush' in Russian:",opts:["зеркало","помада","косметика","кисть"],ans:"кисть",exp:"Кисть = brush!"}
+   ],
+  }
+];
+
+const REVIEW_WORDS=[
+  {ru:"Привет",en:"Hi"},{ru:"Здравствуйте",en:"Hello (formal)"},{ru:"Спасибо",en:"Thank you"},
+  {ru:"Пожалуйста",en:"Please / You're welcome"},{ru:"Пока",en:"Bye"},
+  {ru:"Меня зовут",en:"My name is"},{ru:"Я из Техаса",en:"I am from Texas"},
+  {ru:"Да",en:"Yes"},{ru:"Нет",en:"No"},{ru:"Может быть",en:"Maybe"},
+  {ru:"собака",en:"dog"},{ru:"семья",en:"family"},{ru:"музыка",en:"music"},
+  {ru:"мама",en:"mom"},{ru:"брат",en:"brother"},{ru:"сестра",en:"sister"}
+];
+
+// ═══════════════════════════════════════════
+//  STATE
+// ═══════════════════════════════════════════
+const S={
+  learner:"",screen:"home",
+  selLevel:1,activeLvl:1,
+  // lessons
+  activeNode:0,nodePick:null,completedNodes:{1:[],2:[],3:[],4:[],5:[],6:[],7:[],8:[],9:[],10:[],11:[],12:[],13:[],14:[],15:[]},
+  // chat
+  chatRoute:"intro",chatStep:0,chatPick:null,chatScore:0,chatDone:false,
+  chatMode:"guided",
+  freeText:"",freeSubmitted:false,freeFeedback:null,
+  // game arcade
+  gameId:"wordmatch",gameIdx:0,gamePick:null,gameScore:0,gameDone:false,
+  // mission
+  missionId:"dogs",missionTab:"conversation",
+  mChatStep:0,mChatPick:null,mChatScore:0,mChatDone:false,
+  mGameIdx:0,mGamePick:null,mGameScore:0,mGameDone:false,
+  // review
+  flipped:{},
+  // video
+  videoLevel:1,videoIdx:0,
+  // parent dashboard
+  parentAuthed:false,parentPwError:false,
+  sessionLog:[],
+  // final exam
+  examScore:null,examActive:false,examIdx:0,examAnswers:[],examCorrect:0
+};
+
+// ═══════════════════════════════════════════
+//  HELPERS
+// ═══════════════════════════════════════════
+function esc(s){return String(s).replace(/\\/g,'\\\\').replace(/'/g,"\\'").replace(/"/g,'&quot;');}
+function pb(pct,cls="pb-g"){return `<div class="pb ${cls}"><div class="pb-fill" style="width:${Math.min(100,Math.max(0,pct))}%"></div></div>`;}
+function getMission(){return MISSIONS.find(m=>m.id===S.missionId)||MISSIONS[0];}
+function getLessons(){return ALL_LEVELS_LESSONS[S.activeLvl]||L1;}
+function nodeUnlocked(idx){
+  if(idx===0)return true;
+  const done=S.completedNodes[S.activeLvl]||[];
+  const lessons=getLessons();
+  return done.includes(lessons[idx-1].id);
+}
+
+// ═══════════════════════════════════════════
+//  RENDER ROOT
+// ═══════════════════════════════════════════
+function render(){
+  document.getElementById('root').innerHTML=S.learner?shell():login();
+}
+
+// LOGIN
+function login(){
+  return `<div class="lpage">
+  <div style="max-width:960px;width:100%">
+    <!-- Boris welcome banner -->
+    <div class="fu" style="display:flex;align-items:center;gap:20px;background:linear-gradient(135deg,rgba(42,26,10,0.7),rgba(20,15,30,0.7));border:1px solid rgba(232,197,71,0.4);border-radius:20px;padding:18px 24px;margin-bottom:20px">
+      ${borisSVG(90)}
+      <div>
+        <div style="font-size:11px;font-weight:700;color:var(--gold);letter-spacing:.1em;text-transform:uppercase;margin-bottom:4px">Meet Your Guide</div>
+        <div style="font-size:20px;font-family:'Playfair Display',serif;font-weight:700;color:var(--tx);margin-bottom:5px">Привет! I'm <em style="color:var(--gold)">Boris</em> — your Expedition Doberman! 🐾</div>
+        <div style="font-size:13px;color:var(--tx2);line-height:1.6">I'll be with you every step of the way across all 15 levels — guiding, cheering, and making sure you hear every Russian word correctly. Ready to run the expedition? Let's go!</div>
+      </div>
+    </div>
+    <div class="lgrid fu">
+      <div class="lcard">
+        <div class="sb-logo">🧭 15-Level Russian Journey</div>
+        <div class="ltitle">Launch the<br><em>expedition.</em></div>
+        <p style="font-size:14px;color:var(--tx2);line-height:1.7">Learn Russian through structured lessons, guided conversation with audio, YouTube listening, and game-based review — with Boris by your side the whole way.</p>
+        <div class="fgrid">
+          <div class="fi"><div class="fi-t">🔊 Audio in Every Step</div><div class="fi-d">Hear every word, phrase and dialogue line spoken in Russian.</div></div>
+          <div class="fi"><div class="fi-t">📖 All 15 Levels Full</div><div class="fi-d">Sequential lessons with unlock gates and Quick Checks.</div></div>
+          <div class="fi"><div class="fi-t">💬 6 Chat Modes</div><div class="fi-d">Guided, free response, roleplay, and feedback report.</div></div>
+          <div class="fi"><div class="fi-t">🐾 Boris Guides You</div><div class="fi-d">Your Doberman companion gives tips and encouragement at every screen.</div></div>
+        </div>
+      </div>
+      <div class="lcard" style="display:flex;flex-direction:column;justify-content:center">
+        <p style="font-size:20px;font-family:'Playfair Display',serif;font-weight:700;margin-bottom:5px">Learner Login</p>
+        <p style="font-size:13px;color:var(--tx2);margin-bottom:22px">Enter your name to begin the expedition with Boris.</p>
+        <label style="font-size:11px;font-weight:600;color:var(--tx2);text-transform:uppercase;letter-spacing:.07em;margin-bottom:5px;display:block">Learner name</label>
+        <input id="li" class="inp" placeholder="e.g. Anna, Student Explorer…" onkeydown="if(event.key==='Enter')login2()">
+        <button class="btn btn-pri" style="width:100%;justify-content:center;padding:12px" onclick="login2()">Enter Russian Expedition →</button>
+        <div style="margin-top:16px;background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--rs);padding:13px;font-size:12px;color:var(--tx2);line-height:1.6">🔊 Audio uses Chrome's built-in speech engine. Works offline. Best in Chrome.</div>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+// SHELL
+// ═══════════════════════════════════════════
+//  DOBERMAN CHARACTER — BORIS
+// ═══════════════════════════════════════════
+
+// Boris's tip messages per screen
+const BORIS_TIPS = {
+  home:[
+    "Привет! I'm Boris your Expedition guide! 🐾 Start with Level 1 today — even 10 minutes builds big habits!",
+    "Гав! Good to see you back! 🐾 The quickest way to remember Russian is to say every word OUT LOUD as you learn it.",
+    "Woof! 🐾 Tap the 🔊 buttons on every word — hearing real Russian pronunciation is the most important thing you can do!"
+  ],
+  map:[
+    "🐾 Each level on this map is a mission. Complete all 5 nodes to unlock the next level — I'll be right here cheering!",
+    "Гав! 🐾 Levels 1–8 focus on daily survival. Levels 9–15 are where you become a real Russian speaker!",
+    "🐾 Click any unlocked level to see its mission. Remember — finishing a level is better than starting five!"
+  ],
+  lesson:[
+    "🐾 Listen to EVERY audio item before attempting the Quick Check. Your ears need practice as much as your eyes!",
+    "Гав-гав! 🐾 Tap 'Play All in Order' and repeat each word immediately after you hear it. That's how champions train!",
+    "🐾 Nodes must be done in order — just like a good dog heels before it runs. Master each step before moving on!"
+  ],
+  chat:[
+    "🐾 Don't be shy! In Guided Chat, every option has audio — tap 🔊 on each answer before you choose.",
+    "Гав! 🐾 Try the Free Response mode — type your own Russian answer. It's scary at first but it's the best way to improve!",
+    "🐾 The Stronger Answer Model shows you the BEST way to say something. Listen to it and try to copy the natural rhythm!"
+  ],
+  video:[
+    "🐾 Before watching, listen to ALL the preview words using the 🔊 buttons. Prime your ears — then the video makes more sense!",
+    "Гав! 🐾 Pause the video every time you hear a preview word. Pausing is NOT cheating — it's smart learning!",
+    "🐾 Watch each video at least TWICE. The second watch is always better — your brain recognises more!"
+  ],
+  game:[
+    "🐾 Tap the 🔊 button on EVERY answer option — even the wrong ones! Hearing incorrect words helps you rule them out faster.",
+    "Гав-гав! 🐾 Don't guess randomly — eliminate the wrong answers first. A good detective dog thinks before acting!",
+    "🐾 If you get a question wrong, note the explanation carefully. Wrong answers are the BEST teachers!"
+  ],
+  interest:[
+    "🐾 Pick a mission that excites YOU — when the topic is interesting, the Russian sticks much faster!",
+    "Гав! 🐾 Try all three tabs: Conversation, Game, and Video. Each one teaches the vocabulary in a different way!",
+    "🐾 The vocab in every mission links directly back to the main lesson levels. It all builds together — trust the process!"
+  ],
+  review:[
+    "🐾 Flip every card AND tap the 🔊 audio before moving on. Seeing AND hearing together doubles memory!",
+    "Гав! 🐾 Use 'Play All Words' to hear all the vocabulary in one go — then flip the ones you couldn't recall.",
+    "🐾 The Review Vault targets your weakest words. If a word keeps tripping you up, return here daily until it sticks!"
+  ],
+  exam:[
+    "🐾 You've reached the Final Exam! Take a deep breath — you know more Russian than you think. Trust your training!",
+    "Гав! 🐾 Read each question carefully. If you're unsure, write something — partial answers sometimes match!",
+    "🐾 If you score below 85%, don't worry! It just means revisiting Levels 4–6 and the videos. I'll be right here waiting!"
+  ],
+  parent:[
+    "🐾 Parents: the Level-by-Level breakdown shows EXACTLY which nodes are done. Green bars = complete levels!",
+    "Гав! 🐾 Encourage the learner to use the 🔊 audio buttons on EVERY word — not just reading. Speaking is the goal!",
+    "🐾 Check Login History to see when sessions happened. Consistent short sessions beat occasional long ones every time!"
+  ]
+};
+
+function getBorisTip(screen){
+  const tips = BORIS_TIPS[screen] || BORIS_TIPS.home;
+  // Rotate tip based on total completed nodes so it changes as student progresses
+  const idx = Object.values(S.completedNodes).flat().length % tips.length;
+  return tips[idx];
+}
+
+// Boris the Doberman — drawn in SVG
+function borisSVG(size=80){
+  const s = size;
+  const scale = s / 100;
+  return `<svg width="${s}" height="${s}" viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg" style="flex-shrink:0;filter:drop-shadow(0 3px 8px rgba(0,0,0,0.4))">
+  <!-- Body -->
+  <ellipse cx="50" cy="68" rx="22" ry="18" fill="#2a1a0a"/>
+  <!-- Chest tan patch -->
+  <ellipse cx="50" cy="72" rx="11" ry="10" fill="#c47a2b"/>
+  <!-- Neck -->
+  <rect x="41" y="50" width="18" height="14" rx="5" fill="#2a1a0a"/>
+  <!-- Head -->
+  <ellipse cx="50" cy="43" rx="17" ry="15" fill="#2a1a0a"/>
+  <!-- Tan face markings -->
+  <ellipse cx="50" cy="50" rx="9" ry="7" fill="#c47a2b"/>
+  <!-- Eyes -->
+  <ellipse cx="44" cy="40" rx="3" ry="3.2" fill="#fff"/>
+  <ellipse cx="56" cy="40" rx="3" ry="3.2" fill="#fff"/>
+  <circle cx="44.8" cy="40.5" r="2" fill="#1a0a00"/>
+  <circle cx="56.8" cy="40.5" r="2" fill="#1a0a00"/>
+  <!-- Eye shine -->
+  <circle cx="45.6" cy="39.6" r="0.7" fill="#fff"/>
+  <circle cx="57.6" cy="39.6" r="0.7" fill="#fff"/>
+  <!-- Nose -->
+  <ellipse cx="50" cy="47.5" rx="4" ry="2.8" fill="#111"/>
+  <ellipse cx="50" cy="46.8" rx="1.5" ry="1" fill="#3a3a3a" opacity="0.5"/>
+  <!-- Nostrils -->
+  <circle cx="48" cy="48" r="0.8" fill="#000"/>
+  <circle cx="52" cy="48" r="0.8" fill="#000"/>
+  <!-- Mouth -->
+  <path d="M46 51 Q50 54 54 51" stroke="#111" stroke-width="1.2" fill="none" stroke-linecap="round"/>
+  <!-- Tan eyebrow dots -->
+  <ellipse cx="43" cy="36.5" rx="2.5" ry="1.2" fill="#c47a2b"/>
+  <ellipse cx="57" cy="36.5" rx="2.5" ry="1.2" fill="#c47a2b"/>
+  <!-- Ears (cropped Doberman) -->
+  <polygon points="37,38 33,20 42,32" fill="#2a1a0a"/>
+  <polygon points="63,38 67,20 58,32" fill="#2a1a0a"/>
+  <!-- Inner ear tan -->
+  <polygon points="38,37 35,23 42,32" fill="#5a2a0a" opacity="0.6"/>
+  <polygon points="62,37 65,23 58,32" fill="#5a2a0a" opacity="0.6"/>
+  <!-- Front legs -->
+  <rect x="36" y="80" width="9" height="16" rx="4" fill="#2a1a0a"/>
+  <rect x="55" y="80" width="9" height="16" rx="4" fill="#2a1a0a"/>
+  <!-- Paws tan -->
+  <ellipse cx="40.5" cy="96" rx="5" ry="3" fill="#c47a2b"/>
+  <ellipse cx="59.5" cy="96" rx="5" ry="3" fill="#c47a2b"/>
+  <!-- Collar -->
+  <rect x="38" y="54" width="24" height="5" rx="2.5" fill="#e8c547"/>
+  <circle cx="50" cy="57" r="2.2" fill="#c4993a"/>
+  <!-- Dog tag -->
+  <ellipse cx="50" cy="61" rx="3" ry="2.5" fill="#e8c547"/>
+  <text x="50" y="62.5" text-anchor="middle" font-size="3" fill="#0c0b14" font-weight="bold" font-family="sans-serif">B</text>
+  <!-- Tail (wagging) -->
+  <path d="M70 70 Q80 60 78 52" stroke="#2a1a0a" stroke-width="5" fill="none" stroke-linecap="round"/>
+  <path d="M70 70 Q80 60 78 52" stroke="#c47a2b" stroke-width="2" fill="none" stroke-linecap="round" opacity="0.4"/>
+</svg>`;
+}
+
+// Boris companion widget — appears at bottom of every screen
+function borisWidget(screen){
+  const tip = getBorisTip(screen);
+  return `<div style="display:flex;align-items:flex-start;gap:14px;background:linear-gradient(135deg,rgba(42,26,10,0.5),rgba(30,20,40,0.5));border:1px solid rgba(232,197,71,0.3);border-radius:var(--r);padding:14px 16px;margin-top:20px">
+    ${borisSVG(64)}
+    <div style="flex:1;min-width:0">
+      <div style="display:flex;align-items:center;gap:8px;margin-bottom:5px">
+        <span style="font-size:13px;font-weight:700;color:var(--gold)">Boris</span>
+        <span style="background:var(--gold-d);border:1px solid var(--gold-b);border-radius:20px;padding:2px 8px;font-size:10px;color:var(--gold);font-weight:600">Your Expedition Dog</span>
+      </div>
+      <div style="font-size:13px;color:var(--tx2);line-height:1.6">${tip}</div>
+    </div>
+  </div>`;
+}
+
+function shell(){
+  const nav=[["home","🏠","Home"],["map","🗺️","Map"],["lesson","📖","Lessons"],["chat","💬","Chat"],["video","▶️","Video Room"],["game","🎮","Game Arcade"],["interest","✨","Missions"],["review","🏆","Review Vault"],["exam","📝","Final Exam"],["parent","🛡️","Parent"]];
+  const titles={home:"Home Dashboard",map:"Expedition Map",lesson:`Level ${S.activeLvl} — Lessons`,chat:"Conversation Simulator",video:"Video Room",game:"Game Arcade",interest:"Interest Missions",review:"Review Vault",exam:"Final Exam",parent:"Parent Dashboard"};
+  const subs={home:"Continue your daily learning path.",map:"15 levels from beginner Russian to full conversations.",lesson:"Work through each node in order — audio in every step.",chat:"Guided chat, free response, roleplay and feedback — all with audio.",video:"Curated YouTube listening tasks for Levels 1–15, with full activities.",game:"Five mini-games: Word Match, Phrase Builder, Pronouns, Listening Detective, Story Race.",interest:"Personalized paths — conversation, game, and video for each topic.",review:"Tap to flip. Tap 🔊 to hear the Russian pronunciation.",exam:"20 short-answer questions covering all 15 levels. Pass mark: 85%.",parent:"Live progress across all 15 levels, login history, strengths, and recommendations."};
+  return `<div class="shell">
+  <div class="sbar">
+    <div class="sb-brand">
+      <div class="sb-logo">🧭 Russian Expedition</div>
+      <div class="sb-title">Russian<br><em>Expedition</em></div>
+      <div class="sb-sub">15-level learning journey</div>
+    </div>
+    <div class="sb-sec">Navigate</div>
+    ${nav.map(([k,ic,lb])=>`<button class="sb-link ${S.screen===k?'on':''}" onclick="go('${k}')"><span class="sb-ico">${ic}</span>${lb}</button>`).join('')}
+    <!-- Boris mini in sidebar -->
+    <div style="padding:12px 14px 6px;border-top:1px solid var(--bdr);margin-top:4px">
+      <div style="display:flex;align-items:center;gap:8px">
+        ${borisSVG(36)}
+        <div>
+          <div style="font-size:11px;font-weight:700;color:var(--gold)">Boris</div>
+          <div style="font-size:10px;color:var(--tx3)">Your guide dog 🐾</div>
+        </div>
+      </div>
+    </div>
+    <div class="sb-foot">🔥 12-Day Streak · ⭐ 620 XP</div>
+  </div>
+  <div class="main">
+    <div class="tbar">
+      <div>
+        <div class="tbar-ttl">${titles[S.screen]||'Dashboard'}</div>
+        <div class="tbar-sub">${subs[S.screen]||''}</div>
+      </div>
+      <div class="tbar-r">
+        <div class="pill">👤 ${S.learner}</div>
+        <div class="pill pill-g">⭐ 620 XP</div>
+        <div class="pill pill-p">🔥 12 Streak</div>
+        <button class="btn-out" onclick="logout()">Log out</button>
+      </div>
+    </div>
+    <div class="fu">${page()}${borisWidget(S.screen)}</div>
+  </div>
+</div>`;
+}
+
+function page(){
+  const m={home:pgHome,map:pgMap,lesson:pgLesson,chat:pgChat,video:pgVideo,game:pgGame,interest:pgInterest,review:pgReview,exam:pgExam,parent:pgParent};
+  return (m[S.screen]||pgHome)();
+}
+
+// ═══════════════════════════════════════════
+//  HOME
+// ═══════════════════════════════════════════
+function pgHome(){
+  const done=Object.values(S.completedNodes).flat().length;
+  return `<div class="gm">
+  <div>
+    <div class="card">
+      <div class="ch"><div class="ch-ico">🏠</div><div><div class="ch-ttl">Today's Learning Path</div><div class="ch-sub">Build daily momentum with focused short sessions.</div></div></div>
+      <div class="cb">
+        <div class="g3" style="margin-bottom:14px">
+          <div class="sc"><div class="sc-lbl">Active Level</div><div class="sc-val">${S.activeLvl}</div><div class="sc-det">${LEVELS[S.activeLvl-1].title}</div></div>
+          <div class="sc"><div class="sc-lbl">Nodes Done</div><div class="sc-val">${done}</div><div class="sc-det">across all levels</div></div>
+          <div class="sc"><div class="sc-lbl">Streak Goal</div><div class="sc-val">14</div><div class="sc-det">days to build habit</div></div>
+        </div>
+        <div class="pnl" style="margin-bottom:13px">
+          <div class="pnl-ttl">Daily Goal Progress</div>
+          <div style="font-size:14px;font-weight:700;margin-bottom:9px">2 lesson nodes + 1 guided conversation + 1 review round</div>
+          ${pb(76)}<div style="font-size:12px;color:var(--tx2);margin-top:5px">76% of today's target completed</div>
+        </div>
+        <div class="g2" style="margin-bottom:13px">
+          <div class="pnl"><div class="pnl-ttl">Current Focus</div><div style="font-size:13px;color:var(--tx2)">Levels 1–3 fully active. Greetings, survival phrases, and family vocabulary — all with audio.</div></div>
+          <div class="pnl"><div class="pnl-ttl">Interest Bonus</div><div style="font-size:13px;color:var(--tx2)">Dogs mission is active. Pop music, tennis, hairstyles and shoes unlock ahead.</div></div>
+        </div>
+        <div class="brow">
+          <button class="btn btn-pri" onclick="go('lesson')">Continue Lesson →</button>
+          <button class="btn btn-gh" onclick="go('chat')">💬 Chat</button>
+          <button class="btn btn-gh" onclick="go('interest')">✨ Missions</button>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <div class="ch"><div class="ch-ico">🔊</div><div><div class="ch-ttl">Quick Listen</div><div class="ch-sub">Tap any word to hear it in Russian.</div></div></div>
+      <div class="cb">
+        <div class="stk" style="margin-bottom:13px">
+          ${["Спасибо","Пожалуйста","Привет","Да","Нет","Меня зовут","собака","семья"].map((w,i)=>`
+          <div style="display:flex;align-items:center;justify-content:space-between;background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--rs);padding:7px 11px">
+            <span style="font-size:14px;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold)">${w}</span>
+            ${abtn(w,'hl'+i)}
+          </div>`).join('')}
+        </div>
+        <div class="ibox"><strong>Next Best Action:</strong> Complete Level 1 nodes, then start Level 2 Survival Russian before moving to Level 3.</div>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  MAP
+// ═══════════════════════════════════════════
+function pgMap(){
+  const lv=LEVELS.find(l=>l.id===S.selLevel);
+  const focus={
+    1:["Alphabet & sounds","Greetings (formal/informal)","Self-introduction","Basic pronouns"],
+    2:["Please & Thank you","Yes / No / Maybe","Asking for help","Basic understanding"],
+    3:["Core family members","Extended family","Describing people","Expressing possession"],
+    4:["Days of the week","Telling the time","Daily routine verbs","Frequency words"],
+    5:["Food vocabulary","Drinks & café words","Ordering food","Likes and dislikes"],
+    6:["School places","School subjects","Classroom phrases","Talking about friends"],
+    7:["Rooms of the house","City places","Giving directions","Describing your home"],
+    8:["Numbers 1–20","Colours","Shopping phrases","Clothes and sizes"],
+    9:["Transport vocabulary","Buying tickets","Airport navigation","Taxi and directions"],
+    10:["Emotions vocabulary","Body parts","Describing illness","At the pharmacy"],
+    11:["Sports and activities","Music and arts","Expressing preferences","Free time phrases"],
+    12:["Conversation continuers","Agreeing and disagreeing","Asking for clarification","Making plans"],
+    13:["Past tense of to be","Key past tense verbs","Time expressions","Telling a short story"],
+    14:["Future with буду","Making invitations","Dreams and goals","Intentions and promises"],
+    15:["Morning in Russia","Getting around Moscow","Café and shopping","Meeting locals"]
+  };
+  const missions={
+    1:"Introduce yourself confidently to a Russian student.",
+    2:"Navigate a real survival situation in Russian.",
+    3:"Describe your family and a person you admire.",
+    4:"Describe your full daily routine from morning to night.",
+    5:"Order a complete meal at a Russian café.",
+    6:"Talk about your school day, subjects and best friend.",
+    7:"Give directions to a landmark in a Russian city.",
+    8:"Complete a full shopping trip from browsing to buying.",
+    9:"Navigate a Russian city entirely by public transport.",
+    10:"Explain how you feel and get help at a pharmacy.",
+    11:"Have a full conversation about hobbies and free time.",
+    12:"Hold a natural multi-topic conversation with a partner.",
+    13:"Tell a short story about something that happened to you.",
+    14:"Discuss your future dreams, goals and invite a friend.",
+    15:"Survive a complete day in Russia using all 15 levels."
+  };
+  const builtLevels=[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15];
+  const isBuilt=builtLevels.includes(lv.id);
+  return `<div class="gm">
+  <div class="card">
+    <div class="ch"><div class="ch-ico">🧭</div><div><div class="ch-ttl">Expedition Route</div><div class="ch-sub">15 levels — click any unlocked level to inspect.</div></div></div>
+    <div class="cb">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(170px,1fr));gap:10px">
+        ${LEVELS.map(l=>`<button class="lvc ${l.id===S.selLevel?'on':''} ${!l.unlocked?'lk':''}" onclick="${l.unlocked?`selLevel(${l.id})`:''}">
+          <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--tx3);margin-bottom:3px"><span>Level ${l.id}</span><span>${l.unlocked?'✓':'🔒'}</span></div>
+          <div style="font-size:13px;font-weight:700;margin-bottom:3px">${l.title}</div>
+          <div style="font-size:11px;color:var(--tx2);margin-bottom:9px;line-height:1.4">${l.theme}</div>
+          ${pb(l.progress,l.id<=3?'pb-g':l.id<=6?'pb-p':'pb-b')}
+          <div style="font-size:11px;color:var(--tx3);margin-top:3px">${l.progress}%</div>
+        </button>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="card" style="height:fit-content">
+    <div class="ch"><div class="ch-ico">🎯</div><div><div class="ch-ttl">Level ${lv.id} — ${lv.title}</div><div class="ch-sub">${lv.theme}</div></div></div>
+    <div class="cb">
+      ${isBuilt?`
+      <div class="ibox" style="margin-bottom:13px"><strong>Mission:</strong> ${missions[lv.id]}</div>
+      <div style="font-size:11px;font-weight:700;color:var(--tx2);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Focus Areas</div>
+      ${(focus[lv.id]||[]).map(f=>`<div class="srow">${f}</div>`).join('')}
+      <div class="brow">
+        <button class="btn btn-pri" onclick="openLevel(${lv.id})">Open Lessons →</button>
+        <button class="btn btn-gh">Open Checkpoint</button>
+      </div>`:`<div class="pnl"><div style="font-size:13px;color:var(--tx2)">This level follows the same structure and will be built in the next phase of the expedition.</div></div>`}
+    </div>
+  </div>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  LESSONS (Levels 1–8)
+// ═══════════════════════════════════════════
+function pgLesson(){
+  const lessons=getLessons();
+  const lesson=lessons[S.activeNode];
+  const unlocked=nodeUnlocked(S.activeNode);
+  const done=S.completedNodes[S.activeLvl]||[];
+
+  const lvlTabs=`<div class="tabs" style="margin-bottom:14px;flex-wrap:wrap">
+    ${[1,2,3,4,5,6,7,8,9,10,11,12,13,14,15].map(n=>`<button class="tab ${S.activeLvl===n?'on':''}" onclick="setActiveLvl(${n})">Level ${n}</button>`).join('')}
+  </div>`;
+
+  const nodeDots=`<div class="ndots">
+    ${lessons.map((l,i)=>{
+      const dn=done.includes(l.id);
+      const cu=i===S.activeNode;
+      const lk=!nodeUnlocked(i);
+      return `${i>0?`<div class="nline ${done.includes(lessons[i-1].id)?'dn':''}"></div>`:''}
+      <div class="nd ${dn?'dn':cu?'cu':lk?'lk':''}" title="${l.title}">${dn?'✓':l.id}</div>`;
+    }).join('')}
+  </div>`;
+
+  return `<div class="gsb">
+  <div style="height:fit-content">
+    <div class="card">
+      <div class="ch"><div class="ch-ico">📖</div><div><div class="ch-ttl">Lesson Nodes</div><div class="ch-sub">Complete each in order to unlock the next.</div></div></div>
+      <div class="cb">
+        ${lvlTabs}
+        <div class="stk">
+          ${lessons.map((l,i)=>{
+            const dn=done.includes(l.id);
+            const cu=i===S.activeNode;
+            const lk=!nodeUnlocked(i);
+            return `<button onclick="${lk?'':'setNode('+i+')'}" style="background:${cu?'var(--gold-d)':dn?'var(--grn-d)':'var(--surf2)'};border:1px solid ${cu?'var(--gold-b)':dn?'var(--grn-b)':'var(--bdr)'};border-radius:var(--rs);padding:11px;text-align:left;cursor:${lk?'not-allowed':'pointer'};width:100%;opacity:${lk?.42:1};font-family:'DM Sans',sans-serif;transition:all .14s">
+              <div style="font-size:10px;color:var(--tx3);margin-bottom:2px">Node ${l.id} ${dn?'✓':cu?'← current':lk?'🔒':''}</div>
+              <div style="font-size:13px;font-weight:700;color:var(--tx);margin-bottom:5px">${l.title}</div>
+              <span class="bdg bdg-b">${l.type}</span>
+            </button>`;
+          }).join('')}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      ${nodeDots.replace('class="ndots"','class="ndots" style="padding:14px 18px 0"')}
+      <div class="ch"><div class="ch-ico">🔊</div><div><div class="ch-ttl">${lesson.title}</div><div class="ch-sub">${lesson.obj}</div></div></div>
+      <div class="cb">
+        ${!unlocked?`<div class="lkbox">🔒 Complete Node ${lessons[S.activeNode-1]?.id} — "${lessons[S.activeNode-1]?.title}" first to unlock this node.</div>`:`
+        <div class="pnl" style="margin-bottom:13px">
+          <div class="pnl-ttl">🔊 Audio Practice — ${lesson.note}</div>
+          <div class="stk">
+            ${lesson.audio.map((a,i)=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:9px;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rs);padding:9px 12px">
+              <div>
+                <div style="font-size:17px;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold)">${a.ru}</div>
+                <div style="font-size:12px;color:var(--tx2)">${a.en}</div>
+              </div>
+              ${abtn(a.ru,'la'+S.activeLvl+'_'+S.activeNode+'_'+i)}
+            </div>`).join('')}
+          </div>
+          <div class="brow" style="margin-top:12px">
+            <button class="btn btn-bl" onclick="playSeq(${JSON.stringify(lesson.audio.map(a=>a.ru))})">🔊 Play All in Order</button>
+          </div>
+        </div>
+        <div class="pnl">
+          <div class="pnl-ttl">Quick Check — ${lesson.q}</div>
+          <div class="stk" style="margin-bottom:${S.nodePick?'11px':'0'}">
+            ${lesson.opts.map(o=>{
+              const ok=S.nodePick&&o===lesson.ans;
+              const no=S.nodePick===o&&o!==lesson.ans;
+              return `<div style="display:flex;align-items:center;gap:8px">
+                <button class="qo ${ok?'ok':''} ${no?'no':''}" style="flex:1" ${S.nodePick?'disabled':''} onclick="nodePick('${esc(o)}')">${ok?'✓ ':''}${no?'✗ ':''}${o}</button>
+                ${abtn(o,'qo'+S.activeLvl+S.activeNode+esc(o).slice(0,4))}
+              </div>`;
+            }).join('')}
+          </div>
+          ${S.nodePick?`<div style="background:${S.nodePick===lesson.ans?'var(--grn-d)':'var(--red-d)'};border:1px solid ${S.nodePick===lesson.ans?'var(--grn-b)':'var(--red-b)'};border-radius:var(--rs);padding:11px;font-size:13px;color:${S.nodePick===lesson.ans?'var(--grn)':'var(--red)'}">
+            ${S.nodePick===lesson.ans?'✓ Correct! Mark this node complete to continue.':'✗ Not quite. The correct answer is: '+lesson.ans}
+          </div>`:''}
+        </div>
+        <div class="brow">
+          ${S.nodePick===lesson.ans&&!done.includes(lesson.id)?
+            `<button class="btn btn-pri" onclick="completeNode()">Mark Complete ✓ → Unlock Next</button>`
+            :done.includes(lesson.id)?
+            `<span class="bdg bdg-grn" style="padding:9px 13px;font-size:12px">✓ Node Complete</span>`
+            :`<button class="btn btn-gh" disabled style="opacity:.38">Answer correctly to complete</button>`}
+          <button class="btn btn-gh" onclick="resetNode()">↺ Reset</button>
+        </div>`}
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  CHAT — 4 Modes
+// ═══════════════════════════════════════════
+function pgChat(){
+  const modeTabs=`<div class="tabs" style="margin-bottom:16px">
+    <button class="tab ${S.chatMode==='guided'?'on':''}" onclick="setChatMode('guided')">💬 Guided Chat</button>
+    <button class="tab ${S.chatMode==='free'?'on':''}" onclick="setChatMode('free')">✍️ Free Response</button>
+    <button class="tab ${S.chatMode==='roleplay'?'on':''}" onclick="setChatMode('roleplay')">🎭 Roleplay</button>
+    <button class="tab ${S.chatMode==='feedback'?'on':''}" onclick="setChatMode('feedback')">📊 Feedback</button>
+  </div>`;
+
+  let content='';
+  if(S.chatMode==='guided') content=chatGuided();
+  else if(S.chatMode==='free') content=chatFree();
+  else if(S.chatMode==='roleplay') content=chatRoleplay();
+  else content=chatFeedback();
+
+  return `<div class="gm">
+  <div class="card">
+    <div class="ch"><div class="ch-ico">💬</div><div><div class="ch-ttl">Conversation Simulator</div><div class="ch-sub">Guided chat, free response, roleplay and feedback — all with Russian audio.</div></div></div>
+    <div class="cb">${modeTabs}${content}</div>
+  </div>
+  <div style="height:fit-content">
+    <div class="card">
+      <div class="ch"><div class="ch-ico">🗣️</div><div><div class="ch-ttl">Conversation Path</div><div class="ch-sub">Four stages from structured to free.</div></div></div>
+      <div class="cb stk">
+        <div class="pnl"><div style="font-size:13px;font-weight:700;margin-bottom:4px">💬 Guided Chat</div><div style="font-size:12px;color:var(--tx2)">Multiple-choice responses with audio on every option. Low pressure, high support.</div></div>
+        <div class="pnl"><div style="font-size:13px;font-weight:700;margin-bottom:4px">✍️ Assisted Free Response</div><div style="font-size:12px;color:var(--tx2)">Type your own answer and receive gentle correction and a stronger model.</div></div>
+        <div class="pnl"><div style="font-size:13px;font-weight:700;margin-bottom:4px">🎭 Roleplay Mission</div><div style="font-size:12px;color:var(--tx2)">Café, store, family, dogs, music — real scenario conversations.</div></div>
+        <div class="pnl"><div style="font-size:13px;font-weight:700;margin-bottom:4px">📊 Feedback Report</div><div style="font-size:12px;color:var(--tx2)">Vocabulary coverage, pronunciation effort, grammar, and stronger answer models.</div></div>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+function chatGuided(){
+  const route=CHAT_ROUTES[S.chatRoute];
+  const step=route.steps[S.chatStep];
+  const routeOpts=Object.entries(CHAT_ROUTES);
+  return `<div class="tabs" style="margin-bottom:13px">
+    ${routeOpts.map(([k,r])=>`<button class="tab ${S.chatRoute===k?'on':''}" onclick="setRoute('${k}')">${r.label}</button>`).join('')}
+  </div>
+  ${!S.chatDone?`
+  <div class="cbub">
+    <div class="clbl">Russian Partner</div>
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:9px">
+      <div class="ctxt">${step.bot}</div>
+      ${abtn(step.bot,'cb_bot')}
+    </div>
+  </div>
+  <div class="hbox">💡 <strong>Hint:</strong> ${step.hint}</div>
+  <div class="stk" style="margin-bottom:11px">
+    ${step.opts.map((o,oi)=>{
+      const ok=S.chatPick&&o===step.ok;
+      const no=S.chatPick===o&&o!==step.ok;
+      return `<div style="display:flex;align-items:center;gap:8px">
+        <button class="qo ${ok?'ok':''} ${no?'no':''}" style="flex:1" ${S.chatPick?'disabled':''} onclick="chatPick('${esc(o)}')">${ok?'✓ ':''}${no?'✗ ':''}${o}</button>
+        ${abtn(o,'co'+oi)}
+      </div>`;
+    }).join('')}
+  </div>
+  ${S.chatPick?`<div class="pnl">
+    <div style="font-size:12px;font-weight:700;color:var(--pur);margin-bottom:6px">Stronger Answer Model</div>
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:11px">
+      <div style="font-size:15px;font-family:'Playfair Display',serif;font-style:italic;flex:1">${step.model}</div>
+      ${abtn(step.model,'cm_model')}
+    </div>
+    <div class="brow" style="margin-top:0">
+      <button class="btn btn-pri" onclick="chatNext()">Next →</button>
+      <button class="btn btn-gh">🎙️ Speaking Mode</button>
+    </div>
+  </div>`:''}
+  `:`<div class="scard">
+    <div style="font-size:13px;color:var(--tx2);margin-bottom:7px">Conversation Complete! 🎉</div>
+    <div class="sbig">${S.chatScore} / ${route.steps.length}</div>
+    <div style="font-size:12px;color:var(--tx2);margin-top:8px">Completed the ${route.label} route!</div>
+  </div>
+  <button class="btn btn-pri" onclick="setRoute('${S.chatRoute}')">Restart ↺</button>`}`;
+}
+
+function chatFree(){
+  const route=CHAT_ROUTES[S.chatRoute];
+  const step=route.steps[Math.min(S.chatStep,route.steps.length-1)];
+  return `<div class="tabs" style="margin-bottom:13px">
+    ${Object.entries(CHAT_ROUTES).map(([k,r])=>`<button class="tab ${S.chatRoute===k?'on':''}" onclick="setRoute('${k}')">${r.label}</button>`).join('')}
+  </div>
+  <div class="cbub">
+    <div class="clbl">Russian Partner</div>
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:9px">
+      <div class="ctxt">${step.bot}</div>
+      ${abtn(step.bot,'fr_bot')}
+    </div>
+  </div>
+  <div class="hbox" style="margin-bottom:10px">💡 <strong>Hint:</strong> ${step.hint} &nbsp; Stronger model: <em>${step.model}</em></div>
+  <textarea class="frinp" id="freetxt" placeholder="Type your Russian response here…" onInput="S.freeText=this.value">${S.freeText||''}</textarea>
+  ${!S.freeSubmitted?
+    `<button class="btn btn-pri" onclick="submitFree()">Submit Response →</button>`
+    :`<div class="pnl" style="margin-bottom:11px">
+      <div style="font-size:12px;font-weight:700;color:var(--grn);margin-bottom:6px">✓ Response Submitted</div>
+      <div style="font-size:13px;color:var(--tx2);margin-bottom:8px">Your answer: <em style="color:var(--gold)">"${S.freeText}"</em></div>
+      <div style="font-size:12px;font-weight:700;color:var(--pur);margin-bottom:4px">Stronger model answer:</div>
+      <div style="display:flex;align-items:center;gap:9px">
+        <div style="font-size:14px;font-family:'Playfair Display',serif;font-style:italic;flex:1">${step.model}</div>
+        ${abtn(step.model,'fr_model')}
+      </div>
+      <div class="brow" style="margin-top:10px">
+        <button class="btn btn-pri" onclick="nextFree(${route.steps.length})">Next Prompt →</button>
+        <button class="btn btn-gh" onclick="resetFree()">Try Again ↺</button>
+      </div>
+    </div>`}`;
+}
+
+function chatRoleplay(){
+  const scenarios=[
+    {id:"cafe",title:"☕ At the Café",desc:"Order coffee and practice polite requests."},
+    {id:"store",title:"🛍️ At the Store",desc:"Shop for shoes and ask about sizes."},
+    {id:"family",title:"👨‍👩‍👧 Family Talk",desc:"Describe your family to a new Russian friend."},
+    {id:"dogs",title:"🐾 Dog Owner",desc:"Talk about your dog and daily walks."},
+    {id:"music",title:"🎵 Music Fan",desc:"Discuss your favourite songs and concerts."}
+  ];
+  const active=scenarios.find(s=>s.id===S.chatRoute)||scenarios[0];
+  const route=CHAT_ROUTES[active.id]||CHAT_ROUTES.intro;
+  const step=route.steps[S.chatStep];
+
+  return `<div class="g2" style="margin-bottom:13px">
+    ${scenarios.map(sc=>`<button onclick="setRoute('${sc.id}')" style="background:${S.chatRoute===sc.id?'var(--pur-d)':'var(--surf2)'};border:1px solid ${S.chatRoute===sc.id?'var(--pur-b)':'var(--bdr)'};border-radius:var(--rs);padding:11px;text-align:left;cursor:pointer;font-family:'DM Sans',sans-serif;transition:all .14s">
+      <div style="font-size:13px;font-weight:700;margin-bottom:2px">${sc.title}</div>
+      <div style="font-size:12px;color:var(--tx2)">${sc.desc}</div>
+    </button>`).join('')}
+  </div>
+  ${!S.chatDone?`
+  <div class="ibox" style="margin-bottom:11px"><strong>Scenario:</strong> ${active.desc}</div>
+  <div class="cbub">
+    <div class="clbl">Russian Partner — ${active.title}</div>
+    <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:9px">
+      <div class="ctxt">${step.bot}</div>
+      ${abtn(step.bot,'rp_bot')}
+    </div>
+  </div>
+  <div class="hbox">💡 ${step.hint}</div>
+  <div class="stk" style="margin-bottom:11px">
+    ${step.opts.map((o,oi)=>{
+      const ok=S.chatPick&&o===step.ok;
+      const no=S.chatPick===o&&o!==step.ok;
+      return `<div style="display:flex;align-items:center;gap:8px">
+        <button class="qo ${ok?'ok':''} ${no?'no':''}" style="flex:1" ${S.chatPick?'disabled':''} onclick="chatPick('${esc(o)}')">${ok?'✓ ':''}${no?'✗ ':''}${o}</button>
+        ${abtn(o,'rpo'+oi)}
+      </div>`;
+    }).join('')}
+  </div>
+  ${S.chatPick?`<div class="pnl">
+    <div style="font-size:12px;font-weight:700;color:var(--pur);margin-bottom:5px">Stronger Answer</div>
+    <div style="display:flex;align-items:center;gap:9px;margin-bottom:10px">
+      <div style="font-size:14px;font-family:'Playfair Display',serif;font-style:italic;flex:1">${step.model}</div>
+      ${abtn(step.model,'rp_model')}
+    </div>
+    <button class="btn btn-pri" onclick="chatNext()">Next →</button>
+  </div>`:''}
+  `:`<div class="scard">
+    <div style="font-size:13px;color:var(--tx2);margin-bottom:7px">Roleplay Complete! 🎭</div>
+    <div class="sbig">${S.chatScore} / ${route.steps.length}</div>
+  </div>
+  <button class="btn btn-pri" onclick="setRoute('${S.chatRoute}')">Restart ↺</button>`}`;
+}
+
+function chatFeedback(){
+  const scores={vocab:72,pronunciation:65,grammar:58,confidence:80};
+  return `<div style="margin-bottom:13px">
+    <div class="ibox" style="margin-bottom:13px"><strong>Feedback Report</strong> — based on your recent conversations across all routes.</div>
+    <div class="fbbox">
+      <div class="pnl-ttl">Performance Breakdown</div>
+      ${Object.entries(scores).map(([k,v])=>`<div class="fb-row">
+        <div class="fb-lbl">${k.charAt(0).toUpperCase()+k.slice(1)}</div>
+        <div class="fb-bar">${pb(v,v>=70?'pb-grn':v>=50?'pb-g':'pb-p')}</div>
+        <div style="font-size:12px;font-weight:700;color:${v>=70?'var(--grn)':v>=50?'var(--gold)':'var(--pur)'};min-width:32px;text-align:right">${v}%</div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="g2" style="margin-bottom:13px">
+    <div class="pnl">
+      <div class="pnl-ttl">Vocabulary Highlights</div>
+      <div class="stk">
+        ${["Спасибо ✓","Меня зовут ✓","Пожалуйста ✓","Я из Техаса ✓"].map(w=>`<div style="font-size:13px;color:var(--grn)">${w}</div>`).join('')}
+      </div>
+    </div>
+    <div class="pnl">
+      <div class="pnl-ttl">Practice Targets</div>
+      <div class="stk">
+        ${["Здравствуйте → practise formal greeting","Как дела? → practise responding","Не за что → use after thanks"].map(w=>`<div style="font-size:13px;color:var(--org)">${w}</div>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="pnl" style="margin-bottom:13px">
+    <div class="pnl-ttl">Stronger Answer Models — Listen and repeat</div>
+    <div class="stk">
+      ${[
+        {ru:"Меня зовут Анна. Очень приятно!",en:"My name is Anna. Nice to meet you!"},
+        {ru:"Немного, но я учусь каждый день.",en:"A little, but I learn every day."},
+        {ru:"Я из Техаса. А ты? Ты из России?",en:"I am from Texas. And you? Are you from Russia?"}
+      ].map((m,mi)=>`<div style="background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rs);padding:9px 12px">
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:9px">
+          <div>
+            <div style="font-size:14px;font-family:'Playfair Display',serif;font-weight:700;color:var(--pur)">${m.ru}</div>
+            <div style="font-size:12px;color:var(--tx2)">${m.en}</div>
+          </div>
+          ${abtn(m.ru,'fb'+mi)}
+        </div>
+      </div>`).join('')}
+    </div>
+  </div>
+  <div class="brow">
+    <button class="btn btn-pri" onclick="setChatMode('guided')">Back to Guided Chat</button>
+    <button class="btn btn-gh" onclick="setChatMode('roleplay')">Try Roleplay</button>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════
+//  VIDEO ROOM
+// ═══════════════════════════════════════════
+// ── VIDEO STORAGE HELPERS ──────────────────────────────
+function getVideoStore(){
+  try{const d=localStorage.getItem('re_videos');return d?JSON.parse(d):{};}catch(e){return {};}
+}
+function saveVideoStore(obj){
+  try{localStorage.setItem('re_videos',JSON.stringify(obj));}catch(e){}
+}
+function parseYouTubeId(url){
+  // Handles: youtu.be/ID, youtube.com/watch?v=ID, youtube.com/shorts/ID, bare 11-char ID
+  const s=url.trim();
+  if(/^[A-Za-z0-9_-]{11}$/.test(s)) return s;
+  const m=s.match(/(?:youtu\.be\/|youtube\.com\/(?:watch\?(?:.*&)?v=|embed\/|shorts\/|v\/))([A-Za-z0-9_-]{11})/);
+  return m?m[1]:null;
+}
+function addVideo(levelNum){
+  const inp=document.getElementById('vi_inp_'+levelNum);
+  const titleInp=document.getElementById('vi_ttl_'+levelNum);
+  if(!inp) return;
+  const url=inp.value.trim();
+  const title=titleInp?titleInp.value.trim():'';
+  const id=parseYouTubeId(url);
+  if(!id){
+    alert('Could not find a YouTube video ID in that link. Please paste the full YouTube URL or just the video ID.');
+    return;
+  }
+  const store=getVideoStore();
+  if(!store[levelNum]) store[levelNum]=[];
+  // Avoid duplicates
+  if(store[levelNum].find(v=>v.id===id)){alert('This video is already added.');return;}
+  store[levelNum].push({id,title:title||'Untitled Video',added:Date.now()});
+  saveVideoStore(store);
+  inp.value='';
+  if(titleInp) titleInp.value='';
+  S.videoIdx=store[levelNum].length-1;
+  render();
+}
+function removeVideo(levelNum,idx){
+  const store=getVideoStore();
+  if(!store[levelNum]) return;
+  store[levelNum].splice(idx,1);
+  saveVideoStore(store);
+  S.videoIdx=0;
+  render();
+}
+
+function pgVideo(){
+  const LEVEL_INFO = {
+    1:{label:"Level 1 — Cyrillic Launch",theme:"Alphabet, greetings, and basic phrases",
+       task:"Listen for the Russian letters and greetings. Which greeting sounds more formal?",
+       words:["Привет","Здравствуйте","Пока","Спасибо","А","О","М"],
+       after:["Which greeting did they use first?","Repeat Здравствуйте slowly three times.","Write down one phrase you recognised.","What letter sounds like 'ah'?"]},
+    2:{label:"Level 2 — Survival Russian",theme:"Please, thank you, yes/no, asking for help",
+       task:"Listen for Пожалуйста and Спасибо. Notice how they respond to each other.",
+       words:["Пожалуйста","Спасибо","Извините","Да","Нет","Я не понимаю"],
+       after:["What phrase came after Спасибо?","When would you use Да vs Нет?","Practice saying Извините smoothly.","Which phrase asks someone to repeat?"]},
+    3:{label:"Level 3 — Family and People",theme:"Family vocabulary, describing people, possession",
+       task:"Listen for мама, папа, сестра, брат. Count how many times each word appears.",
+       words:["мама","папа","сестра","брат","семья","бабушка","дедушка"],
+       after:["Which family word appeared most?","How does сестра differ from брат in sound?","Say мама and папа aloud together.","Use моя семья in a sentence."]},
+    4:{label:"Level 4 — Daily Life",theme:"Routines, days of the week, time, key verbs",
+       task:"Listen for days of the week and daily routine verbs. How many can you catch?",
+       words:["понедельник","пятница","воскресенье","вставать","спать","идти"],
+       after:["Which day came first?","Which verb means to sleep?","Say all five preview words in order.","Use идти in a short sentence aloud."]},
+    5:{label:"Level 5 — Food and Café",theme:"Food vocabulary, ordering, likes and dislikes",
+       task:"Listen for food words and café phrases. What did the speaker order?",
+       words:["хлеб","суп","вода","кофе","молоко","Я хочу","меню"],
+       after:["Which drink was mentioned?","Say Я хочу кофе пожалуйста aloud.","What is the Russian word for water?","How did they ask for the bill?"]},
+    6:{label:"Level 6 — School and Friends",theme:"Subjects, teachers, classroom phrases",
+       task:"Listen for school vocabulary. Which subject sounds most like an English word?",
+       words:["школа","учитель","урок","математика","история","английский"],
+       after:["What does урок mean?","Which subject sounds almost identical to English?","Say Мой любимый урок — история aloud.","How many syllables in математика?"]},
+    7:{label:"Level 7 — Home and City",theme:"Rooms, places, and giving directions",
+       task:"Listen for rooms and direction words. When does the speaker turn right vs left?",
+       words:["кухня","спальня","гостиная","направо","налево","прямо","метро"],
+       after:["Which word means straight ahead?","What does кухня mean?","Say Идите прямо, потом направо aloud.","What does метро sound like in English?"]},
+    8:{label:"Level 8 — Shopping and Numbers",theme:"Prices, colours, sizes, store phrases",
+       task:"Count along with the numbers. Say each one aloud immediately after hearing it.",
+       words:["один","два","три","десять","двадцать","красный","синий","белый"],
+       after:["Which number sounds like 'tree'?","Count один to десять without the video.","Which colour is closest to an English word?","Say Я хочу красный размер 38 aloud."]},
+    9:{label:"Level 9 — Travel and Transportation",theme:"Transport, tickets, airport, taxi",
+       task:"Listen for transport words — автобус, метро, такси. Which type of transport is described most?",
+       words:["автобус","метро","такси","поезд","Какая платформа?","Остановите здесь","Сколько остановок?"],
+       after:["Which transport word appeared most?","How do you ask for a platform number?","Say Остановите здесь clearly three times.","What does Туда и обратно mean?"]},
+    10:{label:"Level 10 — Health and Feelings",theme:"Emotions, body parts, illness, pharmacy",
+        task:"Listen for body part words and illness phrases. Can you hear У меня болит?",
+        words:["голова","живот","горло","Мне плохо","У меня болит","Мне нужно к врачу","температура"],
+        after:["Which body part was mentioned first?","How do you say 'I have a headache'?","Say Есть что-нибудь от кашля? aloud.","What does Мне плохо mean?"]},
+    11:{label:"Level 11 — Hobbies and Free Time",theme:"Sports, arts, preferences, free time",
+        task:"Listen for hobby and sport words. Which activities does the speaker enjoy most?",
+        words:["плавание","теннис","рисовать","петь","Я предпочитаю","В свободное время","Чем ты увлекаешься?"],
+        after:["Which sport was mentioned?","How do you ask someone about their hobbies?","Say Я предпочитаю плавание aloud.","What does В свободное время mean?"]},
+    12:{label:"Level 12 — Real Conversations",theme:"Conversation continuers, agreeing, plans",
+        task:"Listen for conversation phrases like Правда? and По-моему. How does the speaker keep the dialogue going?",
+        words:["Правда?","Интересно!","Расскажи подробнее","По-моему","Договорились!","Как прошёл твой день?","Я согласна"],
+        after:["Which phrase kept the conversation going?","How do you say 'In my opinion'?","Say Расскажи подробнее three times aloud.","What does Договорились! mean?"]},
+    13:{label:"Level 13 — Past Events",theme:"Past tense, time expressions, short stories",
+        task:"Listen for past tense verbs and time words. Can you catch вчера, пошла, and была?",
+        words:["вчера","была","пошла","на прошлой неделе","сначала","потом","в конце концов"],
+        after:["Which time word appeared first?","What is the difference between был and была?","Say Сначала я пошла, потом я встретила подругу aloud.","What does в конце концов mean?"]},
+    14:{label:"Level 14 — Future Plans and Goals",theme:"Future tense, invitations, dreams, promises",
+        task:"Listen for future tense phrases with буду and dream/goal vocabulary. What is the speaker planning?",
+        words:["Я буду","Я мечтаю о","Моя цель","Я обещаю","Я с удовольствием!","Что ты будешь делать?","У меня получится!"],
+        after:["Which future plan was mentioned?","How do you say 'I dream of...'?","Say Я буду продолжать учиться aloud.","What does У меня получится! mean?"]},
+    15:{label:"Level 15 — Russian Expedition Finale",theme:"Mixed skills — a full day in Russia",
+        task:"Listen for phrases from all levels. Can you spot greetings, directions, food orders, and past tense all in one conversation?",
+        words:["Как спалось?","Нам нужно на","Можно дешевле?","Вы первый раз в России?","Поздравляю!","Я буду продолжать учиться","Удачи тебе!"],
+        after:["Which greeting from Level 1 appeared?","How do you ask 'Is this your first time in Russia?'","Say Я буду продолжать учиться aloud with feeling.","What does Поздравляю! mean?"]}
+  };
+
+  const store = getVideoStore();
+  const levelNums = Object.keys(LEVEL_INFO).map(Number);
+  const lvl = LEVEL_INFO[S.videoLevel] || LEVEL_INFO[1];
+  const lvlVideos = store[S.videoLevel] || [];
+  const safeIdx = Math.min(S.videoIdx, Math.max(0, lvlVideos.length-1));
+  const vid = lvlVideos[safeIdx] || null;
+
+  const SEARCH_TERMS = {
+    1:'"Russian greetings for beginners" OR "Russian alphabet sounds"',
+    2:'"Russian survival phrases" OR "basic Russian for tourists"',
+    3:'"Russian family vocabulary" OR "family members in Russian"',
+    4:'"Russian days of the week" OR "daily routine Russian"',
+    5:'"Russian food vocabulary" OR "ordering food in Russian"',
+    6:'"Russian school vocabulary" OR "subjects in Russian"',
+    7:'"Russian rooms house" OR "directions in Russian"',
+    8:'"Russian numbers 1 to 20" OR "colours in Russian shopping"',
+    9:'"Russian transport vocabulary" OR "buying train tickets in Russian"',
+    10:'"Russian body parts vocabulary" OR "health phrases in Russian"',
+    11:'"Russian hobbies vocabulary" OR "free time activities in Russian"',
+    12:'"Russian conversation phrases" OR "agreeing disagreeing in Russian"',
+    13:'"Russian past tense beginners" OR "past tense verbs in Russian"',
+    14:'"Russian future tense" OR "talking about plans in Russian"',
+    15:'"Russian for beginners full lesson" OR "Russian day in Russia conversation"'
+  };
+
+  return `<div class="gm">
+  <div class="card">
+    <div class="ch"><div class="ch-ico">▶️</div><div><div class="ch-ttl">Video Room</div><div class="ch-sub">Paste any YouTube link — your videos are saved in the browser automatically.</div></div></div>
+    <div class="cb">
+
+      <div class="tabs" style="margin-bottom:4px;flex-wrap:wrap">
+        ${levelNums.map(n=>`<button class="tab ${S.videoLevel===n?'on':''}" onclick="setVideoLevel(${n})">Level ${n}</button>`).join('')}
+      </div>
+      <div style="font-size:13px;color:var(--tx2);margin-bottom:14px"><strong>${lvl.label}</strong> — ${lvl.theme}</div>
+
+      <!-- ADD VIDEO FORM -->
+      <div style="background:var(--surf2);border:1px solid var(--gold-b);border-radius:var(--r);padding:14px;margin-bottom:14px">
+        <div style="font-size:11px;font-weight:700;color:var(--gold);text-transform:uppercase;letter-spacing:.1em;margin-bottom:10px">➕ Add a YouTube Video for Level ${S.videoLevel}</div>
+        <div class="stk">
+          <input id="vi_ttl_${S.videoLevel}" style="background:var(--surf);border:1px solid var(--bdr2);border-radius:var(--rs);padding:9px 13px;font-size:13px;color:var(--tx);font-family:'DM Sans',sans-serif;outline:none;width:100%" placeholder="Video title (e.g. Russian Greetings for Beginners — RussianPod101)">
+          <div style="display:flex;gap:8px">
+            <input id="vi_inp_${S.videoLevel}" style="flex:1;background:var(--surf);border:1px solid var(--bdr2);border-radius:var(--rs);padding:9px 13px;font-size:13px;color:var(--tx);font-family:'DM Sans',sans-serif;outline:none" placeholder="Paste full YouTube URL here…">
+            <button class="btn btn-pri" onclick="addVideo(${S.videoLevel})">Add</button>
+          </div>
+        </div>
+        <div style="font-size:11px;color:var(--tx3);margin-top:8px">Accepts any YouTube URL format. Videos are saved in your browser and persist between sessions.</div>
+      </div>
+
+      <!-- EMPTY STATE -->
+      ${lvlVideos.length===0?`
+      <div style="border:2px dashed var(--bdr2);border-radius:var(--r);padding:30px 20px;text-align:center;margin-bottom:14px">
+        <div style="font-size:32px;margin-bottom:10px">📺</div>
+        <div style="font-size:14px;font-weight:700;color:var(--tx);margin-bottom:8px">No videos added yet for Level ${S.videoLevel}</div>
+        <div style="font-size:13px;color:var(--tx2);max-width:400px;margin:0 auto 14px;line-height:1.6">Go to YouTube, search for a Russian lesson for this level, copy the URL from your browser address bar, and paste it in the box above.</div>
+        <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--rs);padding:10px 14px;display:inline-block;text-align:left">
+          <div style="font-size:11px;font-weight:700;color:var(--tx3);margin-bottom:5px;text-transform:uppercase;letter-spacing:.08em">Suggested YouTube search:</div>
+          <div style="font-size:12px;color:var(--gold);font-style:italic">${SEARCH_TERMS[S.videoLevel]||'Russian beginner lesson'}</div>
+          <div style="font-size:11px;color:var(--tx3);margin-top:5px">Great channels: RussianPod101 · Linguamarina · Real Russian Club</div>
+        </div>
+      </div>`:`
+
+      <!-- SAVED VIDEO LIST -->
+      <div class="stk" style="margin-bottom:14px">
+        ${lvlVideos.map((v,i)=>`
+        <div style="display:flex;align-items:center;gap:8px">
+          <button onclick="setVideoIdx(${i})" style="flex:1;background:${safeIdx===i?'var(--gold-d)':'var(--surf2)'};border:1px solid ${safeIdx===i?'var(--gold-b)':'var(--bdr)'};border-radius:var(--rs);padding:10px 13px;text-align:left;cursor:pointer;font-family:'DM Sans',sans-serif">
+            <span style="font-size:13px;font-weight:700;color:${safeIdx===i?'var(--gold)':'var(--tx)'}">${v.title}</span>
+          </button>
+          <a href="https://www.youtube.com/watch?v=${v.id}" target="_blank" style="background:rgba(255,30,0,0.9);color:#fff;padding:9px 14px;border-radius:var(--rs);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap">▶ Open</a>
+          <button onclick="removeVideo(${S.videoLevel},${i})" style="background:var(--red-d);border:1px solid var(--red-b);color:var(--red);padding:9px 11px;border-radius:var(--rs);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif">✕</button>
+        </div>`).join('')}
+      </div>
+
+      ${vid?`
+      <!-- SELECTED VIDEO CARD -->
+      <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;margin-bottom:14px">
+        <div style="position:relative;aspect-ratio:16/9;background:#111;cursor:pointer" onclick="window.open('https://www.youtube.com/watch?v=${vid.id}','_blank')">
+          <img src="https://img.youtube.com/vi/${vid.id}/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'" alt="${vid.title}">
+          <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+            <div style="width:64px;height:64px;background:rgba(255,30,0,0.92);border-radius:50%;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 20px rgba(0,0,0,0.5)">
+              <svg width="26" height="26" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+            </div>
+          </div>
+        </div>
+        <div style="padding:11px 14px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+          <div style="font-size:13px;font-weight:700;color:var(--tx)">${vid.title}</div>
+          <a href="https://www.youtube.com/watch?v=${vid.id}" target="_blank" style="background:rgba(255,30,0,0.9);color:#fff;padding:9px 18px;border-radius:var(--rs);font-size:13px;font-weight:700;text-decoration:none;white-space:nowrap">▶ Watch on YouTube</a>
+        </div>
+      </div>`:''}
+      `}
+
+    </div>
+  </div>
+
+  <!-- RIGHT PANEL -->
+  <div style="height:fit-content">
+    <div class="card">
+      <div class="ch"><div class="ch-ico">🔄</div><div><div class="ch-ttl">Listening Activity</div><div class="ch-sub">Before → During → After.</div></div></div>
+      <div class="cb">
+        <div class="pnl" style="margin-bottom:10px">
+          <div class="pnl-ttl">🎯 Listening Task</div>
+          <div style="font-size:13px;color:var(--tx2);line-height:1.6">${lvl.task}</div>
+        </div>
+        <div class="pnl" style="margin-bottom:10px">
+          <div class="pnl-ttl">Before Watching — Preview Words</div>
+          <div class="stk">
+            ${lvl.words.map((w,wi)=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rs);padding:8px 11px">
+              <span style="font-size:15px;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold)">${w}</span>
+              ${abtn(w,'vw'+wi)}
+            </div>`).join('')}
+          </div>
+          <div class="brow" style="margin-top:10px">
+            <button class="btn btn-bl" onclick="playSeq(${JSON.stringify(lvl.words)})">🔊 Play All Words</button>
+          </div>
+        </div>
+        <div class="pnl" style="margin-bottom:10px">
+          <div class="pnl-ttl">During Watching</div>
+          <div style="font-size:13px;color:var(--tx2)">Open the video in YouTube, listen for the preview words, and pause every time you hear one.</div>
+        </div>
+        <div class="pnl" style="margin-bottom:10px">
+          <div class="pnl-ttl">After Watching — Reflection Tasks</div>
+          <div class="stk">
+            ${lvl.after.map(t=>`<div class="srow">${t}</div>`).join('')}
+          </div>
+        </div>
+        <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--rs);padding:11px 13px">
+          <div style="font-size:11px;font-weight:700;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:5px">Suggested YouTube Search</div>
+          <div style="font-size:12px;color:var(--gold);font-style:italic;margin-bottom:4px">${SEARCH_TERMS[S.videoLevel]||'Russian beginner lesson'}</div>
+          <div style="font-size:11px;color:var(--tx3)">Recommended channels: RussianPod101 · Linguamarina · Real Russian Club</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+
+// ═══════════════════════════════════════════
+//  GAME ARCADE — 5 real mini-games
+// ═══════════════════════════════════════════
+function pgGame(){
+  const deck=GAME_DECKS[S.gameId];
+  const card=deck.cards[S.gameIdx];
+  return `<div class="gm">
+  <div class="card">
+    <div class="ch"><div class="ch-ico">🎮</div><div><div class="ch-ttl">Game Arcade</div><div class="ch-sub">Five mini-games — tap 🔊 on any answer to hear its Russian pronunciation.</div></div></div>
+    <div class="cb">
+      <div class="tabs" style="margin-bottom:13px">
+        ${GAME_IDS.map(id=>`<button class="tab ${S.gameId===id?'on':''}" onclick="setGame('${id}')">${GAME_DECKS[id].title}</button>`).join('')}
+      </div>
+      <div class="pnl" style="margin-bottom:13px">
+        <div style="font-size:11px;color:var(--tx2);margin-bottom:5px">${deck.desc}</div>
+      </div>
+      ${!S.gameDone?`
+      <div class="pnl" style="margin-bottom:13px">
+        <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--tx3);margin-bottom:7px"><span>Q ${S.gameIdx+1} of ${deck.cards.length}</span><span style="color:var(--gold);font-weight:700">Score: ${S.gameScore}</span></div>
+        <div style="font-size:17px;font-weight:700;margin-bottom:9px">${card.q}</div>
+        ${pb(S.gameIdx/deck.cards.length*100)}
+      </div>
+      <div class="stk" style="margin-bottom:11px">
+        ${card.opts.map((o,oi)=>{
+          const ok=S.gamePick&&o===card.ans;
+          const no=S.gamePick===o&&o!==card.ans;
+          return `<div style="display:flex;align-items:center;gap:8px">
+            <button class="qo ${ok?'ok':''} ${no?'no':''}" style="flex:1" ${S.gamePick?'disabled':''} onclick="gamePick('${esc(o)}')">${ok?'✓ ':''}${no?'✗ ':''}${o}</button>
+            ${abtn(o,'go'+oi)}
+          </div>`;
+        }).join('')}
+      </div>
+      ${S.gamePick?`<div class="pnl">
+        <div style="font-size:13px;font-weight:700;margin-bottom:4px">Explanation</div>
+        <div style="font-size:13px;color:var(--tx2);margin-bottom:10px">${card.exp}</div>
+        <div style="display:flex;align-items:center;gap:9px">
+          <button class="btn btn-pri" onclick="gameNext()">Next →</button>
+          <span class="bdg bdg-g">Accuracy: ${Math.round(S.gameScore/(S.gameIdx+1)*100)}%</span>
+        </div>
+      </div>`:''}
+      `:`<div class="scard">
+        <div style="font-size:13px;color:var(--tx2);margin-bottom:7px">${deck.title} Complete! 🎮</div>
+        <div class="sbig">${S.gameScore} / ${deck.cards.length}</div>
+        <div style="margin:10px 0 5px">${pb(Math.round(S.gameScore/deck.cards.length*100))}</div>
+        <div style="font-size:12px;color:var(--tx2)">Use this score to drive adaptive review.</div>
+      </div>
+      <button class="btn btn-pri" onclick="gameReset()">Play Again ↺</button>`}
+    </div>
+  </div>
+  <div style="height:fit-content">
+    <div class="card">
+      <div class="ch"><div class="ch-ico">🗂️</div><div><div class="ch-ttl">All Mini-Games</div><div class="ch-sub">Click any tab above to switch.</div></div></div>
+      <div class="cb stk">
+        ${GAME_IDS.map(id=>`<div class="pnl"><div style="font-size:13px;font-weight:700;margin-bottom:3px">${GAME_DECKS[id].title}</div><div style="font-size:12px;color:var(--tx2)">${GAME_DECKS[id].desc}</div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  INTEREST MISSIONS
+// ═══════════════════════════════════════════
+function pgInterest(){
+  const m=getMission();
+  return `<div class="gsb">
+  <div style="height:fit-content">
+    <div class="card">
+      <div class="ch"><div class="ch-ico">✨</div><div><div class="ch-ttl">Interest Missions</div><div class="ch-sub">Personalized paths — tap a mission to begin.</div></div></div>
+      <div class="cb stk">
+        ${MISSIONS.map(x=>`<button class="mbt ${S.missionId===x.id?'on':''}" onclick="setMission('${x.id}')">
+          <div style="font-size:13px;font-weight:700;display:flex;align-items:center;gap:6px">${x.icon} ${x.title}</div>
+          <div style="font-size:11px;color:var(--tx3);margin-top:2px">Level ${x.level} · ${x.scenario.slice(0,42)}…</div>
+        </button>`).join('')}
+      </div>
+    </div>
+  </div>
+  <div class="card">
+    <div class="ch"><div class="ch-ico">${m.icon}</div><div><div class="ch-ttl">${m.title} Mission</div><div class="ch-sub">${m.scenario}</div></div></div>
+    <div class="cb">
+      <div class="g2" style="margin-bottom:13px">
+        <div class="pnl">
+          <div class="pnl-ttl">Vocabulary — tap 🔊 to hear</div>
+          <div class="stk">
+            ${m.vocab.map((v,vi)=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px">
+              <div>
+                <span style="font-size:14px;font-family:'Playfair Display',serif;font-weight:700;color:var(--gold)">${v.ru}</span>
+                <span style="font-size:11px;color:var(--tx2);margin-left:5px">= ${v.en}</span>
+              </div>
+              ${abtn(v.ru,'mv'+vi)}
+            </div>`).join('')}
+          </div>
+          <div class="brow" style="margin-top:10px">
+            <button class="btn btn-bl" onclick="playSeq(${JSON.stringify(m.vocab.map(v=>v.ru))})">🔊 Play All</button>
+          </div>
+        </div>
+        <div class="pnl"><div class="pnl-ttl">Mission Reward</div><div style="font-size:13px;color:var(--tx2);margin-bottom:10px">Earn bonus XP, an interest badge, and conversation confidence.</div></div>
+      </div>
+      <div class="itabs">
+        <button class="itab ${S.missionTab==='conversation'?'on':''}" onclick="setMissionTab('conversation')">💬 Conversation</button>
+        <button class="itab ${S.missionTab==='game'?'on':''}" onclick="setMissionTab('game')">🎮 Game</button>
+        <button class="itab ${S.missionTab==='video'?'on':''}" onclick="setMissionTab('video')">▶️ Video</button>
+      </div>
+      ${S.missionTab==='conversation'?missionChat(m):''}
+      ${S.missionTab==='game'?missionGame(m):''}
+      ${S.missionTab==='video'?missionVideo(m):''}
+    </div>
+  </div>
+</div>`;
+}
+
+function missionChat(m){
+  if(S.mChatDone) return `<div class="scard">
+    <div style="font-size:13px;color:var(--tx2);margin-bottom:7px">Conversation Complete! 🎉</div>
+    <div class="sbig">${S.mChatScore} / ${m.chat.length}</div>
+  </div><button class="btn btn-pri" onclick="resetMChat()">Try Again ↺</button>`;
+  const step=m.chat[S.mChatStep];
+  return `<div class="pnl">
+    <div class="pnl-ttl">Mission Dialogue — Step ${S.mChatStep+1} of ${m.chat.length}</div>
+    <div class="cbub" style="margin-bottom:10px">
+      <div class="clbl">Russian Partner</div>
+      <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:9px">
+        <div class="ctxt">${step.bot}</div>
+        ${abtn(step.bot,'mc_b')}
+      </div>
+    </div>
+    <div class="hbox" style="margin-bottom:10px">💡 ${step.hint}</div>
+    <div class="stk" style="margin-bottom:10px">
+      ${step.opts.map((o,oi)=>{
+        const ok=S.mChatPick&&o===step.ok;
+        const no=S.mChatPick===o&&o!==step.ok;
+        return `<div style="display:flex;align-items:center;gap:8px">
+          <button class="qo ${ok?'ok':''} ${no?'no':''}" style="flex:1" ${S.mChatPick?'disabled':''} onclick="mChatPick('${esc(o)}')">${ok?'✓ ':''}${no?'✗ ':''}${o}</button>
+          ${abtn(o,'mco'+oi)}
+        </div>`;
+      }).join('')}
+    </div>
+    ${S.mChatPick?`<div style="background:var(--pur-d);border:1px solid var(--pur-b);border-radius:var(--rs);padding:11px">
+      <div style="font-size:12px;font-weight:700;color:var(--pur);margin-bottom:5px">Stronger Answer Model</div>
+      <div style="display:flex;align-items:center;gap:9px;margin-bottom:9px">
+        <span style="font-size:14px;font-style:italic;flex:1">${step.model}</span>
+        ${abtn(step.model,'mc_m')}
+      </div>
+      <button class="btn btn-pri" onclick="mChatNext(${m.chat.length})">Next →</button>
+    </div>`:''}
+  </div>`;
+}
+
+function missionGame(m){
+  if(S.mGameDone) return `<div class="scard">
+    <div style="font-size:13px;color:var(--tx2);margin-bottom:7px">${m.title} Game Complete! 🎮</div>
+    <div class="sbig">${S.mGameScore} / ${m.game.length}</div>
+    <div style="margin:9px 0">${pb(Math.round(S.mGameScore/m.game.length*100),'pb-p')}</div>
+  </div><button class="btn btn-pri" onclick="resetMGame()">Play Again ↺</button>`;
+  const c=m.game[S.mGameIdx];
+  return `<div class="pnl">
+    <div class="pnl-ttl">${m.title} Vocabulary Game — Q${S.mGameIdx+1} of ${m.game.length}</div>
+    <div style="font-size:16px;font-weight:700;margin-bottom:11px">${c.q}</div>
+    ${pb(S.mGameIdx/m.game.length*100,'pb-p')}
+    <div class="stk" style="margin:11px 0">
+      ${c.opts.map((o,oi)=>{
+        const ok=S.mGamePick&&o===c.ans;
+        const no=S.mGamePick===o&&o!==c.ans;
+        return `<div style="display:flex;align-items:center;gap:8px">
+          <button class="qo ${ok?'ok':''} ${no?'no':''}" style="flex:1" ${S.mGamePick?'disabled':''} onclick="mGamePick('${esc(o)}')">${ok?'✓ ':''}${no?'✗ ':''}${o}</button>
+          ${abtn(o,'mgo'+oi)}
+        </div>`;
+      }).join('')}
+    </div>
+    ${S.mGamePick?`<div style="background:var(--grn-d);border:1px solid var(--grn-b);border-radius:var(--rs);padding:11px;font-size:13px;color:var(--grn);margin-bottom:9px">${c.exp}</div>
+    <button class="btn btn-pri" onclick="mGameNext(${m.game.length})">Next →</button>`:''}
+  </div>`;
+}
+
+function missionVideo(m){
+  const store = getVideoStore();
+  const key = 'mission_'+m.id;
+  const saved = store[key] || null;
+  return `<div class="pnl" style="margin-bottom:11px">
+    <div class="pnl-ttl">➕ Add a YouTube Video for the ${m.title} Mission</div>
+    <div class="stk" style="margin-top:8px">
+      <input id="mv_ttl_${m.id}" style="background:var(--surf);border:1px solid var(--bdr2);border-radius:var(--rs);padding:9px 13px;font-size:13px;color:var(--tx);font-family:'DM Sans',sans-serif;outline:none;width:100%" placeholder="Video title (e.g. Russian Dogs Vocabulary — RussianPod101)" value="${saved?saved.title:''}">
+      <div style="display:flex;gap:8px">
+        <input id="mv_inp_${m.id}" style="flex:1;background:var(--surf);border:1px solid var(--bdr2);border-radius:var(--rs);padding:9px 13px;font-size:13px;color:var(--tx);font-family:'DM Sans',sans-serif;outline:none" placeholder="Paste YouTube URL…">
+        <button class="btn btn-pri" onclick="addMissionVideo('${m.id}')">Save</button>
+        ${saved?`<button onclick="removeMissionVideo('${m.id}')" style="background:var(--red-d);border:1px solid var(--red-b);color:var(--red);padding:9px 12px;border-radius:var(--rs);font-size:12px;cursor:pointer;font-family:'DM Sans',sans-serif">✕</button>`:''}
+      </div>
+    </div>
+  </div>
+  ${saved?`
+  <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);overflow:hidden;margin-bottom:11px">
+    <div style="position:relative;aspect-ratio:16/9;background:#111;cursor:pointer" onclick="window.open('https://www.youtube.com/watch?v=${saved.id}','_blank')">
+      <img src="https://img.youtube.com/vi/${saved.id}/hqdefault.jpg" style="width:100%;height:100%;object-fit:cover;display:block" onerror="this.style.display='none'" alt="${saved.title}">
+      <div style="position:absolute;inset:0;display:flex;align-items:center;justify-content:center">
+        <div style="width:58px;height:58px;background:rgba(255,30,0,0.92);border-radius:50%;display:flex;align-items:center;justify-content:center">
+          <svg width="24" height="24" viewBox="0 0 24 24" fill="white"><polygon points="5,3 19,12 5,21"/></svg>
+        </div>
+      </div>
+    </div>
+    <div style="padding:10px 13px;display:flex;align-items:center;justify-content:space-between;gap:10px">
+      <span style="font-size:13px;font-weight:700;color:var(--tx)">${saved.title}</span>
+      <a href="https://www.youtube.com/watch?v=${saved.id}" target="_blank" style="background:rgba(255,30,0,0.9);color:#fff;padding:8px 16px;border-radius:var(--rs);font-size:12px;font-weight:700;text-decoration:none;white-space:nowrap">▶ Watch</a>
+    </div>
+  </div>`:`
+  <div style="border:2px dashed var(--bdr2);border-radius:var(--r);padding:20px;text-align:center;margin-bottom:11px">
+    <div style="font-size:24px;margin-bottom:8px">📺</div>
+    <div style="font-size:13px;font-weight:700;color:var(--tx);margin-bottom:5px">No video added yet</div>
+    <div style="font-size:12px;color:var(--tx2)">Search YouTube for: <em style="color:var(--gold)">"${m.title} Russian vocabulary"</em></div>
+  </div>`}
+  <div class="hbox" style="margin-bottom:11px">🎯 <strong>Listening Task:</strong> ${m.videoTask}</div>
+  <div class="pnl-ttl">Listen for these vocabulary words:</div>
+  <div class="stk">
+    ${m.vocab.map((v,vi)=>`<div style="display:flex;align-items:center;justify-content:space-between;gap:8px;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rs);padding:8px 11px">
+      <span style="font-size:14px;font-family:'Playfair Display',serif;color:var(--gold)">${v.ru}</span>
+      <span style="font-size:12px;color:var(--tx2)">${v.en}</span>
+      ${abtn(v.ru,'mvv'+vi)}
+    </div>`).join('')}
+  </div>`;
+}
+
+// ═══════════════════════════════════════════
+//  REVIEW VAULT
+// ═══════════════════════════════════════════
+function pgReview(){
+  return `<div class="gm">
+  <div class="card">
+    <div class="ch"><div class="ch-ico">🏆</div><div><div class="ch-ttl">Review Vault</div><div class="ch-sub">Click a card to flip it. Tap 🔊 to hear the Russian pronunciation.</div></div></div>
+    <div class="cb">
+      <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:10px;margin-bottom:14px">
+        ${REVIEW_WORDS.map((w,wi)=>{
+          const flp=!!S.flipped[w.ru];
+          return `<div class="fc" id="fc${wi}" onclick="flipCard('${esc(w.ru)}')">
+            <div class="fc-tap">tap to flip</div>
+            ${flp?`<div class="fc-en">${w.en}</div>`:`<div class="fc-ru">${w.ru}</div>`}
+            <div onclick="event.stopPropagation()">${abtn(w.ru,'rv'+wi)}</div>
+          </div>`;
+        }).join('')}
+      </div>
+      <div class="brow">
+        <button class="btn btn-bl" onclick="playSeq(${JSON.stringify(REVIEW_WORDS.map(w=>w.ru))})">🔊 Play All Words</button>
+        <button class="btn btn-gh" onclick="clearFlipped()">↺ Reset Cards</button>
+      </div>
+    </div>
+  </div>
+  <div style="height:fit-content">
+    <div class="card">
+      <div class="ch"><div class="ch-ico">🎯</div><div><div class="ch-ttl">Adaptive Targets</div><div class="ch-sub">Review routing based on performance.</div></div></div>
+      <div class="cb stk">
+        ${[["🔤 Alphabet","Focus on А О М Т К recognition speed."],["👋 Greetings","Differentiate Привет vs Здравствуйте by situation."],["🆘 Survival","Practise Пожалуйста and Я не понимаю."],["👨‍👩‍👧 Family","Recycle мама, папа, сестра, брат, бабушка."],["🎵 Interest","Recycle topic words when missed often."]].map(([t,d])=>`<div class="pnl"><div style="font-size:13px;font-weight:700;margin-bottom:3px">${t}</div><div style="font-size:12px;color:var(--tx2)">${d}</div></div>`).join('')}
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  PARENT
+// ═══════════════════════════════════════════
+function pgParent(){
+  // Password gate
+  if(!S.parentAuthed){
+    return `<div class="gm">
+    <div class="card">
+      <div class="ch"><div class="ch-ico">🛡️</div><div><div class="ch-ttl">Parent Dashboard</div><div class="ch-sub">Password required to view learner progress.</div></div></div>
+      <div class="cb">
+        <div style="max-width:380px;margin:0 auto;text-align:center;padding:20px 0">
+          <div style="font-size:36px;margin-bottom:16px">🔐</div>
+          <div style="font-size:15px;font-weight:700;color:var(--tx);margin-bottom:6px">Enter Parent Password</div>
+          <div style="font-size:13px;color:var(--tx2);margin-bottom:20px">This area is for parents and teachers only.</div>
+          <input id="parent-pw" type="password" class="inp" style="text-align:center;margin-bottom:12px" placeholder="Enter password" onkeydown="if(event.key==='Enter')checkParentPw()">
+          ${S.parentPwError?`<div style="font-size:13px;color:var(--red);margin-bottom:10px">❌ Incorrect password. Please try again.</div>`:''}
+          <button class="btn btn-pri" style="width:100%;justify-content:center" onclick="checkParentPw()">Enter Dashboard →</button>
+        </div>
+      </div>
+    </div>
+    </div>`;
+  }
+
+  // Real-time node counts per level
+  const allLevels = Object.keys(ALL_LEVELS_LESSONS).map(Number);
+  const totalPossible = allLevels.reduce((a,n)=>(a + (ALL_LEVELS_LESSONS[n]||[]).length),0);
+  const totalDone = Object.values(S.completedNodes).flat().length;
+  const pctTotal = totalPossible>0 ? Math.round(totalDone/totalPossible*100) : 0;
+
+  // Per-level progress rows
+  const levelRows = allLevels.map(n=>{
+    const lessons = ALL_LEVELS_LESSONS[n]||[];
+    const done = (S.completedNodes[n]||[]).length;
+    const pct = lessons.length>0 ? Math.round(done/lessons.length*100) : 0;
+    const barCls = pct===100?'pb-grn':pct>0?'pb-g':'pb-p';
+    return `<div style="margin-bottom:11px">
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:5px">
+        <span style="font-size:12px;font-weight:700">Level ${n} — ${LEVELS.find(l=>l.id===n)?.title||''}</span>
+        <span style="font-size:12px;color:${pct===100?'var(--grn)':pct>0?'var(--gold)':'var(--tx3)'};font-weight:700">${done}/${lessons.length} nodes ${pct===100?'✓':''}</span>
+      </div>
+      ${pb(pct,barCls)}
+    </div>`;
+  }).join('');
+
+  // Strengths — levels where all nodes are done
+  const completedLevels = allLevels.filter(n=>{
+    const l=ALL_LEVELS_LESSONS[n]||[];
+    return l.length>0 && (S.completedNodes[n]||[]).length===l.length;
+  });
+  // In-progress levels
+  const inProgressLevels = allLevels.filter(n=>{
+    const done=(S.completedNodes[n]||[]).length;
+    const total=(ALL_LEVELS_LESSONS[n]||[]).length;
+    return done>0 && done<total;
+  });
+  // Not started
+  const notStartedLevels = allLevels.filter(n=>(S.completedNodes[n]||[]).length===0);
+
+  const strengthText = completedLevels.length>0
+    ? `Levels ${completedLevels.map(n=>`${n} (${LEVELS.find(l=>l.id===n)?.title})`).join(', ')} fully completed.`
+    : inProgressLevels.length>0
+    ? `Working through Level${inProgressLevels.length>1?'s':''} ${inProgressLevels.join(', ')}. Good progress being made.`
+    : 'No nodes completed yet — encourage the learner to begin Level 1.';
+
+  const practiceText = notStartedLevels.length>0 && totalDone>0
+    ? `Levels ${notStartedLevels.slice(0,5).join(', ')} not yet started. Focus on completing current level before advancing.`
+    : inProgressLevels.length>0
+    ? `Level${inProgressLevels.length>1?'s':''} ${inProgressLevels.join(', ')} partially complete — encourage finishing all 5 nodes before moving on.`
+    : totalDone===totalPossible ? 'All 75 nodes complete — ready for the Final Exam!' : 'Keep practising speaking aloud on every audio item.';
+
+  // Exam status
+  const examBadge = S.examScore!==null
+    ? `<div style="background:${S.examScore>=85?'var(--grn-d)':'var(--red-d)'};border:1px solid ${S.examScore>=85?'var(--grn-b)':'var(--red-b)'};border-radius:var(--rs);padding:10px 14px;font-size:13px;color:${S.examScore>=85?'var(--grn)':'var(--red)'}">
+        Final Exam: <strong>${S.examScore}%</strong> — ${S.examScore>=85?'✓ Passed! Expedition complete.':'✗ Below 85% — learner directed to restart from Level 4 and review Videos 4, 5, 6 & 10.'}</div>`
+    : `<div class="srow" style="color:var(--tx3)">Final Exam not yet taken. Becomes available after completing all Level 15 nodes.</div>`;
+
+  // Login log
+  const logHTML = S.sessionLog.length>0
+    ? S.sessionLog.slice().reverse().map(e=>`<div class="srow"><span style="color:var(--gold);font-weight:700">${e.name}</span> logged in at <span style="color:var(--tx)">${e.time}</span> on ${e.date}</div>`).join('')
+    : `<div class="srow" style="color:var(--tx3)">No sessions recorded yet.</div>`;
+
+  return `<div style="display:grid;grid-template-columns:1.15fr 0.85fr;gap:18px;align-items:start">
+  <div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="ch"><div class="ch-ico">🛡️</div><div><div class="ch-ttl">Parent Dashboard</div><div class="ch-sub">Live progress across all 15 levels — ${totalDone} of ${totalPossible} nodes completed (${pctTotal}%).</div></div></div>
+      <div class="cb">
+        <div class="g3" style="margin-bottom:14px">
+          <div class="sc"><div class="sc-lbl">Total Nodes Done</div><div class="sc-val">${totalDone}</div><div class="sc-det">of ${totalPossible} across Levels 1–15</div></div>
+          <div class="sc"><div class="sc-lbl">Levels Completed</div><div class="sc-val">${completedLevels.length}</div><div class="sc-det">of 15 fully finished</div></div>
+          <div class="sc"><div class="sc-lbl">Exam Score</div><div class="sc-val" style="color:${S.examScore===null?'var(--tx3)':S.examScore>=85?'var(--grn)':'var(--red)'}">${S.examScore===null?'—':S.examScore+'%'}</div><div class="sc-det">${S.examScore===null?'Not yet taken':S.examScore>=85?'Passed ✓':'Below 85% ✗'}</div></div>
+        </div>
+
+        <div class="pnl" style="margin-bottom:13px">
+          <div class="pnl-ttl">Overall Expedition Progress</div>
+          ${pb(pctTotal,'pb-g')}
+          <div style="font-size:12px;color:var(--tx2);margin-top:5px">${pctTotal}% of all 75 lesson nodes completed.</div>
+        </div>
+
+        <div class="pnl" style="margin-bottom:13px">
+          <div class="pnl-ttl">Level-by-Level Breakdown</div>
+          ${levelRows}
+        </div>
+
+        <div class="g2" style="margin-bottom:13px">
+          <div class="pnl" style="border-color:var(--grn-b)">
+            <div style="font-size:13px;font-weight:700;color:var(--grn);margin-bottom:5px">✓ Strengths</div>
+            <div style="font-size:12px;color:var(--tx2);line-height:1.6">${strengthText}</div>
+          </div>
+          <div class="pnl" style="border-color:var(--gold-b)">
+            <div style="font-size:13px;font-weight:700;color:var(--gold);margin-bottom:5px">⚡ Practice Recommendations</div>
+            <div style="font-size:12px;color:var(--tx2);line-height:1.6">${practiceText}</div>
+          </div>
+        </div>
+
+        <div class="pnl" style="margin-bottom:13px">
+          <div class="pnl-ttl">Final Exam Status</div>
+          ${examBadge}
+        </div>
+
+        <div class="pnl">
+          <div class="pnl-ttl">Login History</div>
+          ${logHTML}
+        </div>
+      </div>
+    </div>
+  </div>
+  <div>
+    <div class="card" style="margin-bottom:18px">
+      <div class="ch"><div class="ch-ico">💡</div><div><div class="ch-ttl">Suggested Support</div><div class="ch-sub">Home support without pressure.</div></div></div>
+      <div class="cb">
+        ${["Encourage 10-minute daily sessions over occasional long ones.","Replay one short video clip and pause after each target word.","Use the conversation simulator twice before each checkpoint.","Celebrate effort and streaks, not just perfect accuracy.","Ask the learner to teach you one Russian word each day.","If exam score is below 85%, work through Levels 4–6 again together."].map(t=>`<div class="tip">${t}</div>`).join('')}
+      </div>
+    </div>
+    <div class="card">
+      <div class="ch"><div class="ch-ico">🚪</div><div><div class="ch-ttl">Session</div><div class="ch-sub"></div></div></div>
+      <div class="cb">
+        <button class="btn btn-gh" style="width:100%;justify-content:center" onclick="parentLogout()">Lock Dashboard</button>
+      </div>
+    </div>
+  </div>
+</div>`;
+}
+
+// ═══════════════════════════════════════════
+//  FINAL EXAM — 20 Short Answer Questions
+// ═══════════════════════════════════════════
+const EXAM_QUESTIONS = [
+  {q:"What does 'Привет' mean in English?", ans:["hi","hello","hey"], hint:"informal greeting"},
+  {q:"Translate to Russian: 'Thank you'", ans:["спасибо"], hint:"survival phrase"},
+  {q:"What does 'Я не понимаю' mean?", ans:["i don't understand","i do not understand"], hint:"Level 2"},
+  {q:"Translate: 'My name is...'", ans:["меня зовут"], hint:"self-introduction"},
+  {q:"What does 'она' mean?", ans:["she","her"], hint:"pronoun"},
+  {q:"What day of the week is 'пятница'?", ans:["friday"], hint:"Level 4"},
+  {q:"Translate: 'I would like coffee, please.'", ans:["я хочу кофе пожалуйста","я хочу кофе, пожалуйста"], hint:"café phrase"},
+  {q:"What does 'библиотека' mean?", ans:["library"], hint:"Level 6 — school places"},
+  {q:"Translate: 'Turn right'", ans:["поверните направо"], hint:"Level 7 — directions"},
+  {q:"What does 'платье' mean?", ans:["dress"], hint:"Level 8 — clothing"},
+  {q:"How do you ask 'Which platform?' in Russian?", ans:["какая платформа","какая платформа?"], hint:"Level 9 — travel"},
+  {q:"Translate: 'I have a headache'", ans:["у меня болит голова"], hint:"Level 10 — health"},
+  {q:"What does 'Чем ты увлекаешься?' mean?", ans:["what are your hobbies","what are you into","what do you enjoy"], hint:"Level 11"},
+  {q:"Translate: 'It's a deal!' / 'Agreed!'", ans:["договорились"], hint:"Level 12 — plans"},
+  {q:"What does 'вчера' mean?", ans:["yesterday"], hint:"Level 13 — time"},
+  {q:"Translate: 'I dream of...'", ans:["я мечтаю о"], hint:"Level 14 — goals"},
+  {q:"What does 'пошла' mean? (past tense)", ans:["she went","went (female)","she left"], hint:"Level 13 — past tense"},
+  {q:"How do you say 'How did you sleep?' in Russian?", ans:["как спалось","как спалось?"], hint:"Level 15 — morning"},
+  {q:"Translate: 'Excuse me, where is the pharmacy?'", ans:["извините где здесь аптека","извините, где здесь аптека?","где здесь аптека"], hint:"Level 7/9"},
+  {q:"What does 'Я буду продолжать учиться' mean?", ans:["i will keep learning","i will continue learning","i'll keep learning"], hint:"Level 15 finale"}
+];
+
+function pgExam(){
+  const allL15Done = (S.completedNodes[15]||[]).length >= (ALL_LEVELS_LESSONS[15]||[]).length;
+
+  // Not eligible yet
+  if(!allL15Done && S.examScore===null){
+    return `<div class="card">
+    <div class="ch"><div class="ch-ico">📝</div><div><div class="ch-ttl">Final Exam</div><div class="ch-sub">Complete all Level 15 nodes to unlock.</div></div></div>
+    <div class="cb" style="text-align:center;padding:32px 20px">
+      <div style="font-size:48px;margin-bottom:14px">🔒</div>
+      <div style="font-size:16px;font-weight:700;margin-bottom:8px">Exam Locked</div>
+      <div style="font-size:13px;color:var(--tx2);max-width:400px;margin:0 auto 20px;line-height:1.6">Complete all 5 nodes in Level 15 — Russian Expedition Finale — to unlock the 20-question Final Exam.</div>
+      <div style="font-size:13px;color:var(--tx2)">Level 15 progress: <strong style="color:var(--gold)">${(S.completedNodes[15]||[]).length}/5 nodes</strong></div>
+      <div class="brow" style="justify-content:center;margin-top:16px">
+        <button class="btn btn-pri" onclick="go('lesson');setActiveLvl(15)">Go to Level 15 →</button>
+      </div>
+    </div>
+    </div>`;
+  }
+
+  // Show result if already scored
+  if(S.examScore!==null && !S.examActive){
+    return pgExamResult();
+  }
+
+  // Active exam
+  if(S.examActive){
+    return pgExamActive();
+  }
+
+  // Start screen
+  return `<div class="card">
+  <div class="ch"><div class="ch-ico">📝</div><div><div class="ch-ttl">Final Exam — Russian Expedition</div><div class="ch-sub">20 short-answer questions covering all 15 levels.</div></div></div>
+  <div class="cb" style="text-align:center;padding:24px 20px">
+    <div style="font-size:48px;margin-bottom:14px">🎓</div>
+    <div style="font-size:18px;font-weight:700;font-family:'Playfair Display',serif;margin-bottom:10px">You have reached the Final Exam!</div>
+    <div style="font-size:13px;color:var(--tx2);max-width:460px;margin:0 auto 20px;line-height:1.7">This exam has <strong style="color:var(--gold)">20 short-answer questions</strong> covering vocabulary and phrases from all 15 levels.<br><br>
+    Type your answer for each question — spelling doesn't need to be perfect but try your best.<br><br>
+    <strong style="color:var(--gold)">Pass mark: 85%</strong> (17 out of 20). If you score below 85%, you will be directed to revisit Levels 4–6 and Videos 4, 5, 6 &amp; 10.</div>
+    <button class="btn btn-pri" style="font-size:15px;padding:12px 28px" onclick="startExam()">Begin Exam →</button>
+  </div>
+  </div>`;
+}
+
+function pgExamActive(){
+  const q = EXAM_QUESTIONS[S.examIdx];
+  const answered = S.examAnswers[S.examIdx];
+  const pct = Math.round(S.examIdx / EXAM_QUESTIONS.length * 100);
+
+  return `<div class="card">
+  <div class="ch"><div class="ch-ico">📝</div><div><div class="ch-ttl">Final Exam</div><div class="ch-sub">Question ${S.examIdx+1} of ${EXAM_QUESTIONS.length} — type your answer below.</div></div></div>
+  <div class="cb">
+    <div style="margin-bottom:14px">
+      <div style="display:flex;justify-content:space-between;font-size:12px;color:var(--tx3);margin-bottom:6px">
+        <span>Question ${S.examIdx+1} of ${EXAM_QUESTIONS.length}</span>
+        <span style="color:var(--gold);font-weight:700">Score so far: ${S.examCorrect}/${S.examIdx}</span>
+      </div>
+      ${pb(pct,'pb-g')}
+    </div>
+
+    <div style="background:var(--surf2);border:1px solid var(--bdr);border-radius:var(--r);padding:18px;margin-bottom:14px">
+      <div style="font-size:11px;color:var(--tx3);text-transform:uppercase;letter-spacing:.08em;margin-bottom:8px">Question ${S.examIdx+1}</div>
+      <div style="font-size:18px;font-weight:700;font-family:'Playfair Display',serif;color:var(--tx);margin-bottom:6px">${q.q}</div>
+      <div style="font-size:12px;color:var(--tx3)">💡 Hint: ${q.hint}</div>
+    </div>
+
+    ${!answered?`
+    <textarea id="exam-ans" class="frinp" rows="2" placeholder="Type your answer here…" style="min-height:60px"></textarea>
+    <button class="btn btn-pri" onclick="submitExamAnswer()">Submit Answer →</button>
+    `:`
+    <div style="background:${answered.correct?'var(--grn-d)':'var(--red-d)'};border:1px solid ${answered.correct?'var(--grn-b)':'var(--red-b)'};border-radius:var(--r);padding:14px;margin-bottom:14px">
+      <div style="font-size:13px;font-weight:700;color:${answered.correct?'var(--grn)':'var(--red)'};">${answered.correct?'✓ Correct!':'✗ Not quite'}</div>
+      <div style="font-size:13px;color:var(--tx2);margin-top:4px">Your answer: <em>"${answered.given}"</em></div>
+      ${!answered.correct?`<div style="font-size:13px;color:var(--tx2);margin-top:3px">Accepted answer: <strong style="color:var(--gold)">${q.ans[0]}</strong></div>`:''}
+    </div>
+    <button class="btn btn-pri" onclick="nextExamQuestion()">${S.examIdx < EXAM_QUESTIONS.length-1 ? 'Next Question →' : 'See Results →'}</button>
+    `}
+  </div>
+  </div>`;
+}
+
+function pgExamResult(){
+  const pct = S.examScore;
+  const passed = pct >= 85;
+  const correctCount = S.examAnswers.filter(a=>a&&a.correct).length;
+
+  return `<div class="card">
+  <div class="ch"><div class="ch-ico">🎓</div><div><div class="ch-ttl">Final Exam — Results</div><div class="ch-sub">${passed?'Congratulations — Expedition Complete!':'Keep going — you can do this!'}</div></div></div>
+  <div class="cb">
+    <div style="text-align:center;padding:20px 0 24px">
+      <div style="font-size:72px;font-weight:900;font-family:'Playfair Display',serif;color:${passed?'var(--grn)':'var(--red)'};">${pct}%</div>
+      <div style="font-size:15px;color:var(--tx2);margin-top:4px">${correctCount} correct out of ${EXAM_QUESTIONS.length}</div>
+      <div style="font-size:14px;font-weight:700;color:${passed?'var(--grn)':'var(--red)'};margin-top:10px">${passed?'✓ PASSED — 85% or above':'✗ BELOW 85% — Revision required'}</div>
+    </div>
+
+    ${passed?`
+    <div style="background:var(--grn-d);border:1px solid var(--grn-b);border-radius:var(--r);padding:16px;margin-bottom:14px;text-align:center">
+      <div style="font-size:15px;font-weight:700;color:var(--grn);margin-bottom:6px">🎉 Russian Expedition Complete!</div>
+      <div style="font-size:13px;color:var(--tx2)">You have completed all 15 levels and passed the final exam. Поздравляю! 🇷🇺</div>
+    </div>`:`
+    <div style="background:var(--red-d);border:1px solid var(--red-b);border-radius:var(--r);padding:16px;margin-bottom:14px">
+      <div style="font-size:14px;font-weight:700;color:var(--red);margin-bottom:8px">📋 Revision Plan</div>
+      <div style="font-size:13px;color:var(--tx2);line-height:1.7;margin-bottom:12px">Your score is below 85%. To strengthen the skills tested, please:</div>
+      <div class="stk">
+        <div class="srow">📖 <strong>Restart from Level 4</strong> — Daily Life. Work through all 5 nodes carefully.</div>
+        <div class="srow">📖 Complete Levels 5 and 6 again before retaking the exam.</div>
+        <div class="srow">▶️ Watch <strong>Video Room — Level 4</strong> (Daily Routine) again with the listening activity.</div>
+        <div class="srow">▶️ Watch <strong>Video Room — Level 5</strong> (Food and Café) again.</div>
+        <div class="srow">▶️ Watch <strong>Video Room — Level 6</strong> (School and Friends) again.</div>
+        <div class="srow">▶️ Watch <strong>Video Room — Level 10</strong> (Health and Feelings) again.</div>
+      </div>
+      <div class="brow" style="margin-top:14px;flex-wrap:wrap;gap:8px">
+        <button class="btn btn-pri" onclick="go('lesson');setActiveLvl(4);S.activeNode=0;render()">Go to Level 4 →</button>
+        <button class="btn btn-bl" onclick="go('video');S.videoLevel=4;S.videoIdx=0;render()">Video Room Level 4 →</button>
+        <button class="btn btn-gh" onclick="retakeExam()">Retake Exam ↺</button>
+      </div>
+    </div>`}
+
+    <div class="pnl" style="margin-bottom:14px">
+      <div class="pnl-ttl">Question Review</div>
+      <div class="stk">
+        ${EXAM_QUESTIONS.map((q,i)=>{
+          const a=S.examAnswers[i];
+          if(!a) return '';
+          return `<div style="display:flex;align-items:flex-start;gap:10px;background:var(--surf);border:1px solid var(--bdr);border-radius:var(--rs);padding:9px 12px">
+            <span style="font-size:14px;flex-shrink:0">${a.correct?'✓':'✗'}</span>
+            <div>
+              <div style="font-size:12px;font-weight:700;color:var(--tx)">${q.q}</div>
+              <div style="font-size:12px;color:var(--tx2)">Your answer: <em>"${a.given}"</em>${!a.correct?` — correct: <strong style="color:var(--gold)">${q.ans[0]}</strong>`:''}</div>
+            </div>
+          </div>`;
+        }).join('')}
+      </div>
+    </div>
+
+    ${passed?`<button class="btn btn-pri" onclick="go('home')">Return to Dashboard →</button>`:''}
+  </div>
+  </div>`;
+}
+
+// ═══════════════════════════════════════════
+//  ACTIONS
+// ═══════════════════════════════════════════
+function login2(){
+  const name=document.getElementById('li').value.trim()||'Student Explorer';
+  S.learner=name;
+  // Record login time
+  const now=new Date();
+  const timeStr=now.toLocaleTimeString([],{hour:'2-digit',minute:'2-digit'});
+  const dateStr=now.toLocaleDateString([],{weekday:'short',month:'short',day:'numeric',year:'numeric'});
+  S.sessionLog.push({name,time:timeStr,date:dateStr});
+  render();
+}
+function logout(){S.learner='';render();}
+function go(s){S.screen=s;render();}
+function selLevel(id){S.selLevel=id;render();}
+function openLevel(id){S.activeLvl=id;S.activeNode=0;S.nodePick=null;S.screen='lesson';render();}
+function setActiveLvl(n){S.activeLvl=n;S.activeNode=0;S.nodePick=null;render();}
+function setNode(i){if(!nodeUnlocked(i))return;S.activeNode=i;S.nodePick=null;render();}
+function nodePick(o){S.nodePick=o;render();}
+function resetNode(){S.nodePick=null;render();}
+function completeNode(){
+  const lessons=getLessons();
+  const lesson=lessons[S.activeNode];
+  const done=S.completedNodes[S.activeLvl]||[];
+  if(!done.includes(lesson.id))S.completedNodes[S.activeLvl]=[...done,lesson.id];
+  S.nodePick=null;
+  // If level 15 all done, prompt exam
+  const l15=ALL_LEVELS_LESSONS[15]||[];
+  if(S.activeLvl===15 && (S.completedNodes[15]||[]).length===l15.length && S.examScore===null){
+    setTimeout(()=>{if(confirm('🎉 You completed all of Level 15!\n\nWould you like to take the Final Exam now?')){S.screen='exam';render();}},200);
+  }
+  if(S.activeNode<lessons.length-1)S.activeNode++;
+  render();
+}
+function checkParentPw(){
+  const pw=document.getElementById('parent-pw').value;
+  if(pw==='hbenoit47'){S.parentAuthed=true;S.parentPwError=false;}
+  else{S.parentPwError=true;}
+  render();
+}
+function parentLogout(){S.parentAuthed=false;S.parentPwError=false;render();}
+function startExam(){S.examActive=true;S.examIdx=0;S.examAnswers=[];S.examCorrect=0;S.examScore=null;render();}
+function retakeExam(){S.examActive=true;S.examIdx=0;S.examAnswers=[];S.examCorrect=0;S.examScore=null;render();}
+function submitExamAnswer(){
+  const el=document.getElementById('exam-ans');
+  if(!el)return;
+  const given=(el.value||'').trim().toLowerCase();
+  const q=EXAM_QUESTIONS[S.examIdx];
+  const correct=q.ans.some(a=>given===a.toLowerCase()||given.includes(a.toLowerCase())||a.toLowerCase().includes(given));
+  S.examAnswers[S.examIdx]={given:el.value.trim(),correct};
+  if(correct)S.examCorrect++;
+  render();
+}
+function nextExamQuestion(){
+  if(S.examIdx<EXAM_QUESTIONS.length-1){
+    S.examIdx++;
+    render();
+  } else {
+    S.examScore=Math.round(S.examCorrect/EXAM_QUESTIONS.length*100);
+    S.examActive=false;
+    render();
+  }
+}
+function setRoute(r){S.chatRoute=r;S.chatStep=0;S.chatPick=null;S.chatScore=0;S.chatDone=false;S.freeText='';S.freeSubmitted=false;render();}
+function setChatMode(m){S.chatMode=m;render();}
+function chatPick(o){S.chatPick=o;if(o===CHAT_ROUTES[S.chatRoute].steps[S.chatStep].ok)S.chatScore++;render();}
+function chatNext(){const r=CHAT_ROUTES[S.chatRoute];if(S.chatStep<r.steps.length-1){S.chatStep++;S.chatPick=null;}else{S.chatDone=true;}render();}
+function submitFree(){S.freeSubmitted=true;render();}
+function resetFree(){S.freeSubmitted=false;S.freeText='';render();}
+function nextFree(total){const r=CHAT_ROUTES[S.chatRoute];if(S.chatStep<total-1){S.chatStep++;S.chatPick=null;S.freeText='';S.freeSubmitted=false;}else{S.chatDone=true;}render();}
+function setVideoLevel(n){S.videoLevel=n;S.videoIdx=0;render();}
+function setVideoIdx(i){S.videoIdx=i;render();}
+function addMissionVideo(missionId){
+  const inp=document.getElementById('mv_inp_'+missionId);
+  const titleInp=document.getElementById('mv_ttl_'+missionId);
+  if(!inp)return;
+  const url=inp.value.trim();
+  const title=titleInp?titleInp.value.trim():'';
+  const id=parseYouTubeId(url);
+  if(!id){alert('Could not find a YouTube video ID in that link.\nPlease paste the full YouTube URL.');return;}
+  const store=getVideoStore();
+  store['mission_'+missionId]={id,title:title||'Mission Video'};
+  saveVideoStore(store);
+  render();
+}
+function removeMissionVideo(missionId){
+  const store=getVideoStore();
+  delete store['mission_'+missionId];
+  saveVideoStore(store);
+  render();
+}
+function setGame(id){S.gameId=id;S.gameIdx=0;S.gamePick=null;S.gameScore=0;S.gameDone=false;render();}
+function gamePick(o){S.gamePick=o;if(o===GAME_DECKS[S.gameId].cards[S.gameIdx].ans)S.gameScore++;render();}
+function gameNext(){const d=GAME_DECKS[S.gameId];if(S.gameIdx<d.cards.length-1){S.gameIdx++;S.gamePick=null;}else{S.gameDone=true;}render();}
+function gameReset(){S.gameIdx=0;S.gamePick=null;S.gameScore=0;S.gameDone=false;render();}
+function setMission(id){S.missionId=id;S.missionTab='conversation';S.mChatStep=0;S.mChatPick=null;S.mChatScore=0;S.mChatDone=false;S.mGameIdx=0;S.mGamePick=null;S.mGameScore=0;S.mGameDone=false;render();}
+function setMissionTab(t){S.missionTab=t;render();}
+function mChatPick(o){S.mChatPick=o;if(o===getMission().chat[S.mChatStep].ok)S.mChatScore++;render();}
+function mChatNext(total){if(S.mChatStep<total-1){S.mChatStep++;S.mChatPick=null;}else{S.mChatDone=true;}render();}
+function resetMChat(){S.mChatStep=0;S.mChatPick=null;S.mChatScore=0;S.mChatDone=false;render();}
+function mGamePick(o){S.mGamePick=o;if(o===getMission().game[S.mGameIdx].ans)S.mGameScore++;render();}
+function mGameNext(total){if(S.mGameIdx<total-1){S.mGameIdx++;S.mGamePick=null;}else{S.mGameDone=true;}render();}
+function resetMGame(){S.mGameIdx=0;S.mGamePick=null;S.mGameScore=0;S.mGameDone=false;render();}
+function flipCard(ru){S.flipped={...S.flipped,[ru]:!S.flipped[ru]};render();}
+function clearFlipped(){S.flipped={};render();}
+
+render();
+</script>
+</body>
+</html>
